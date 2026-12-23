@@ -18,4 +18,9 @@ export const BOARDS: Record<string, ComponentType> = {
   sos: dynamic(() => import("./sos/SosGame")),
   "pig-dice": dynamic(() => import("./pig-dice/PigGame")),
   "rock-paper-scissors": dynamic(() => import("./rock-paper-scissors/RpsGame")),
+  pentago: dynamic(() => import("./pentago/PentagoGame")),
+  ludo: dynamic(() => import("./ludo/LudoGame")),
+  "shut-the-box": dynamic(() => import("./shut-the-box/BoxGame")),
+  hangman: dynamic(() => import("./hangman/HangmanGame")),
+  "crazy-eights": dynamic(() => import("./crazy-eights/EightsGame")),
 };
