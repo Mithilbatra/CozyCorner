@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FlipVertical2 } from "lucide-react";
 import { GameTable } from "@/components/play/GameTable";
-import { useGame } from "@/components/play/table";
+import { SQUARE_BOARD, useGame } from "@/components/play/table";
 import { Modal } from "@/components/ui/Modal";
 import { play } from "@/lib/sound";
 import type { Seat } from "../types";
@@ -65,7 +65,7 @@ export default function ChessGame() {
       tools={<button className="key key-plain" onClick={() => setFlipped(!flipped)}><FlipVertical2 size={18} /> Flip board</button>}
       aside={<Moves san={state.san} />}
     >
-      <div className="relative aspect-square w-[min(calc(100vw-3rem),calc(100dvh-15.5rem),680px)] min-w-[280px] overflow-hidden rounded-xl">
+      <div className={`${SQUARE_BOARD} relative aspect-square overflow-hidden rounded-xl`}>
         <div className="grid size-full grid-cols-8">
           {(flipped ? SQUARES.toReversed() : SQUARES).map((square, i) => {
             const dark = (FILES.indexOf(square[0]) + Number(square[1])) % 2 === 1;

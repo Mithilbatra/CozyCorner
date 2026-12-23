@@ -10,6 +10,8 @@ export interface Table {
   info: GameInfo;
   options: Options;
   first: Seat;
+  /** Rounds won so far in a best-of-three, or null for single games. */
+  series: [number, number] | null;
   finish: (outcome: Outcome) => void;
   restart: () => void;
   rematch: () => void;
@@ -50,3 +52,6 @@ export function useGame<S extends TurnState, M>(create: (first: Seat, options: O
     },
   };
 }
+
+/** Width of a square board. `--room` is the height GameTable has left for it. */
+export const SQUARE_BOARD = "w-[min(calc(100vw-3rem),var(--room),680px)] max-w-full";

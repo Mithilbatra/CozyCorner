@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, DoorOpen } from "lucide-react";
+import { MotionConfig } from "framer-motion";
+import { Check, DoorOpen, Minus, Plus, X } from "lucide-react";
 import { Avatar } from "@/components/art/Avatar";
 import { GameArt } from "@/components/art/GameArt";
 import { Pip } from "@/components/art/Pip";
+import { TrophyCup } from "@/components/art/TrophyCup";
 import { PlayersDialog } from "@/components/room/PlayersDialog";
 import { Confetti } from "@/components/ui/Confetti";
 import { Modal } from "@/components/ui/Modal";
@@ -16,6 +18,7 @@ import { overLine, pick, SETUP_LINES } from "@/lib/messages";
 import { addResult, getRoom, seated, useHydrated, usePlayers } from "@/lib/room";
 import { headToHead } from "@/lib/scores";
 import { play } from "@/lib/sound";
+import { earnedTrophies, type Trophy } from "@/lib/trophies";
 import { CoinToss } from "./CoinToss";
 import { TableContext } from "./table";
 
@@ -26,7 +29,9 @@ export function PlayScreen({ slug }: { slug: string }) {
   const [first, setFirst] = useState<Seat>(0);
   /** 0 while setting up. Each new round remounts the board, so nothing carries over. */
   const [round, setRound] = useState(0);
-  const [over, setOver] = useState<{ outcome: Outcome; line: string } | null>(null);
+  const [over, setOver] = useState<Over | null>(null);
+  const [rounds, setRounds] = useState<[number, number]>([0, 0]);
+  const series = options.match === "best3" ? rounds : null;
   const [celebrating, setCelebrating] = useState(false);
 
   // Let the last move land before the curtain falls.
@@ -47,12 +52,21 @@ export function PlayScreen({ slug }: { slug: string }) {
   };
 
   const finish = (outcome: Outcome) => {
+    if (series && outcome.winner !== null) {
+      const next = series.with(outcome.winner, series[outcome.winner] + 1) as [number, number];
+      setRounds(next);
+      if (next[outcome.winner] < 2) return setOver({ outcome, line: "Best of three. Nobody get comfortable." });
+    } else if (series) {
+      return setOver({ outcome, line: "That round doesn’t count. Go again!" });
+    }
+    const before = earnedTrophies(getRoom());
     addResult(slug, outcome.winner);
     const room = getRoom();
     const names = seated(room).map((p) => p.name);
     const { winner, close } = outcome;
     setOver({
       outcome,
+      trophies: earnedTrophies(room).filter((t) => !before.includes(t)),
       line: overLine(
         winner === null
           ? null
@@ -65,12 +79,17 @@ export function PlayScreen({ slug }: { slug: string }) {
     return <Setup info={info} options={options} setOptions={setOptions} first={first} setFirst={setFirst} onStart={() => begin(first)} />;
   }
 
-  const rematch = () => begin(other(first));
+  const rematch = () => {
+    if (Math.max(...rounds) === 2) setRounds([0, 0]);
+    begin(other(first));
+  };
   return (
-    <TableContext value={{ info, options, first, finish, rematch, restart: () => begin(first) }}>
-      <Board key={round} />
-      <GameOver open={celebrating} over={over} info={info} onClose={() => setCelebrating(false)} onRematch={rematch} />
-    </TableContext>
+    <MotionConfig reducedMotion="user">
+      <TableContext value={{ info, options, first, series, finish, rematch, restart: () => begin(first) }}>
+        <Board key={round} />
+        <GameOver open={celebrating} over={over} series={series} info={info} onClose={() => setCelebrating(false)} onRematch={rematch} />
+      </TableContext>
+    </MotionConfig>
   );
 }
 
@@ -108,7 +127,9 @@ function Setup({ info, options, setOptions, first, setFirst, onStart }: {
           </div>
           {info.options?.map((option) => (
             <Choice key={option.key} label={option.label}>
-              {option.choices.map((c) => (
+              {!option.choices ? (
+                <RowsPicker rows={options[option.key] as number[]} onChange={(rows) => setOptions({ ...options, [option.key]: rows })} />
+              ) : option.choices.map((c) => (
                 <Pill key={c.value} name={option.key} checked={options[option.key] === c.value} onPick={() => setOptions({ ...options, [option.key]: c.value })}>
                   {c.label}
                 </Pill>
@@ -137,6 +158,29 @@ function Setup({ info, options, setOptions, first, setFirst, onStart }: {
   );
 }
 
+const MAX_ROWS = 6;
+const MAX_STICKS = 9;
+
+function RowsPicker({ rows, onChange }: { rows: number[]; onChange: (rows: number[]) => void }) {
+  const step = "grid size-11 place-items-center rounded-xl hover:bg-paper disabled:opacity-30";
+  return (
+    <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+      {rows.map((count, row) => (
+        <div key={row} role="group" aria-label={`Row ${row + 1}`} className="flex items-center">
+          <span className="w-14 text-soft">Row {row + 1}</span>
+          <button className={step} aria-label="Fewer sticks" disabled={count <= 1} onClick={() => onChange(rows.with(row, count - 1))}><Minus size={18} /></button>
+          <output className="font-display w-7 text-center text-xl font-bold">{count}</output>
+          <button className={step} aria-label="More sticks" disabled={count >= MAX_STICKS} onClick={() => onChange(rows.with(row, count + 1))}><Plus size={18} /></button>
+          {rows.length > 2 && <button className={`${step} text-soft`} aria-label="Remove row" onClick={() => onChange(rows.toSpliced(row, 1))}><X size={16} /></button>}
+        </div>
+      ))}
+      {rows.length < MAX_ROWS && (
+        <button className="min-h-11 rounded-xl border-2 border-dashed border-line px-3 font-bold hover:bg-paper" onClick={() => onChange([...rows, 3])}>Add a row</button>
+      )}
+    </div>
+  );
+}
+
 const Choice = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <fieldset className="min-w-0">
     <legend className="font-display mb-2 text-lg font-bold">{label}</legend>
@@ -152,9 +196,16 @@ const Pill = ({ name, checked, onPick, children }: { name: string; checked: bool
   </label>
 );
 
-function GameOver({ open, over, info, onClose, onRematch }: {
+interface Over {
+  outcome: Outcome;
+  line: string;
+  trophies?: Trophy[];
+}
+
+function GameOver({ open, over, series, info, onClose, onRematch }: {
   open: boolean;
-  over: { outcome: Outcome; line: string } | null;
+  over: Over | null;
+  series: [number, number] | null;
   info: GameInfo;
   onClose: () => void;
   onRematch: () => void;
@@ -162,10 +213,15 @@ function GameOver({ open, over, info, onClose, onRematch }: {
   const players = usePlayers();
   if (!over) return null;
   const { winner, reason } = over.outcome;
-  const { wins } = headToHead(getRoom(), info.slug);
+  const wins = series ?? headToHead(getRoom(), info.slug).wins;
+  const midSeries = series !== null && Math.max(...series) < 2;
+  const name = winner === null ? "" : players[winner].name;
+  const title = midSeries
+    ? winner === null ? "A drawn round!" : `Round to ${name}!`
+    : winner === null ? "It’s a draw!" : series ? `${name} wins the match!` : `${name} wins!`;
 
   return (
-    <Modal open={open} onClose={onClose} title={winner === null ? "It’s a draw!" : `${players[winner].name} wins!`} backdrop={winner !== null && <Confetti />}>
+    <Modal open={open} onClose={onClose} title={title} backdrop={winner !== null && !midSeries && <Confetti />}>
       <p className="text-lg text-soft">{reason}.</p>
       <div className="mt-4 flex items-end justify-center gap-6 rounded-3xl bg-paper px-4 pt-6 pb-4">
         {players.map((p, seat) => (
@@ -183,10 +239,16 @@ function GameOver({ open, over, info, onClose, onRematch }: {
           </div>
         ))}
       </div>
-      <p className="mt-1 text-center text-sm text-soft">Wins at {info.name}, head to head</p>
+      <p className="mt-1 text-center text-sm text-soft">{series ? "Rounds, first to two" : `Wins at ${info.name}, head to head`}</p>
       <p className="mt-4 text-center text-lg font-bold">{over.line}</p>
+      {over.trophies?.map((t) => (
+        <p key={t.id} className="mt-3 flex items-center gap-3 rounded-2xl bg-butter px-4 py-2 text-lid-ink">
+          <TrophyCup trophy={t} className="w-10 shrink-0" />
+          <span><b className="font-display">New trophy: {t.name}</b><br />{t.how}</span>
+        </p>
+      ))}
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <button className="key px-7" onClick={onRematch}>Rematch</button>
+        <button className="key px-7" onClick={onRematch}>{midSeries ? "Next round" : "Rematch"}</button>
         <Link href="/#games" className="key key-plain">Another game</Link>
         <button className="px-3 font-bold underline decoration-2 underline-offset-4" onClick={onClose}>See the board</button>
       </div>

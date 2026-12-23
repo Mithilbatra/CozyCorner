@@ -20,7 +20,7 @@ export default function ConnectFourGame() {
 
   return (
     <GameTable state={state} underway={underway} undo={undo} prompt="drop a disc in any column">
-      <div className="w-[min(calc(100vw-3rem),calc((100dvh-19rem)*1.16),720px)] min-w-[270px]" onPointerLeave={() => setAim(null)}>
+      <div className="w-[min(calc(100vw-3rem),calc((var(--room)-3.5rem)*1.16),720px)] max-w-full" onPointerLeave={() => setAim(null)}>
         <div className="relative h-0 pb-[14.28%]">
           {aim !== null && !state.outcome && landing(state.cells, aim) !== null && (
             <motion.div className="absolute top-0 left-0 w-[14.28%] p-[1.2%]" initial={false} animate={{ x: `${aim * 100}%` }} transition={{ type: "spring", stiffness: 500, damping: 34 }}>

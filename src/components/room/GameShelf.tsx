@@ -1,13 +1,41 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Clock, Play, Users } from "lucide-react";
 import { GameArt } from "@/components/art/GameArt";
 import { Pip } from "@/components/art/Pip";
-import { GAMES, type GameInfo } from "@/games/registry";
+import { CATEGORIES, GAMES, type Category, type GameInfo } from "@/games/registry";
+
+const ALL = "All Games";
 
 export function GameShelf() {
+  const [category, setCategory] = useState<Category | typeof ALL>(ALL);
+  const games = category === ALL ? GAMES : GAMES.filter((g) => g.categories.includes(category));
   return (
-    <ul className="shelves grid grid-cols-2 gap-x-3 rounded-[1.75rem] border-[10px] border-wood px-3 shadow-lift sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-5 sm:border-[14px] sm:px-6">
-      {GAMES.map((game) => <GameBox key={game.slug} game={game} />)}
+    <div>
+      <div role="group" aria-label="Categories" className="flex gap-1.5 overflow-x-auto px-3 pt-1 sm:px-8">
+        {[ALL, ...CATEGORIES].map((name) => (
+          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name as typeof category)}
+            className="font-display min-h-11 shrink-0 rounded-t-2xl bg-wood px-4 pt-1 font-bold text-ink transition-colors hover:bg-wood-light focus-visible:-outline-offset-4 aria-pressed:bg-butter aria-pressed:text-lid-ink">
+            {name}
+          </button>
+        ))}
+      </div>
+      <ul className="shelves grid grid-cols-2 gap-x-3 rounded-[1.75rem] border-[10px] border-wood px-3 shadow-lift sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-5 sm:border-[14px] sm:px-6">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {games.map((game) => <GameBox key={game.slug} game={game} />)}
+        </AnimatePresence>
+        {category === ALL && <ShelfCorner />}
+      </ul>
+    </div>
+  );
+}
+
+/** Fills the gap at the end of the last shelf. */
+function ShelfCorner() {
+  return (
       <li aria-hidden className="col-span-2 hidden items-end justify-around self-end sm:flex">
         <svg viewBox="0 0 150 170" className="w-36">
           <g className="sway">
@@ -19,13 +47,12 @@ export function GameShelf() {
         </svg>
         <Pip mood="sleepy" className="w-28 text-lid-ink" />
       </li>
-    </ul>
   );
 }
 
-function GameBox({ game }: { game: GameInfo }) {
+function GameBox({ game, ref }: { game: GameInfo; ref?: React.Ref<HTMLLIElement> }) {
   return (
-    <li className="group relative min-w-0">
+    <motion.li ref={ref} layout initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} transition={{ duration: 0.28 }} className="group relative min-w-0">
       <article
         className="flex h-full flex-col rounded-t-2xl rounded-b-lg p-2.5 text-lid-ink shadow-[inset_0_-8px_0_var(--edge),0_-1px_14px_rgb(60_30_10/0.25)] transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:-rotate-1 sm:p-3.5"
         style={{ background: `var(--color-${game.hue})`, "--edge": `var(--color-${game.hue}-deep)` } as React.CSSProperties}
@@ -43,6 +70,6 @@ function GameBox({ game }: { game: GameInfo }) {
           </Link>
         </div>
       </article>
-    </li>
+    </motion.li>
   );
 }

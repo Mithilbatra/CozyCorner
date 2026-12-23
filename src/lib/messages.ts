@@ -6,6 +6,9 @@ export const SETUP_LINES = [
   "Losers put the kettle on. House rules.",
   "New game, clean slate, same old rivalry.",
   "No sulking. We mean it this time.",
+  "Switching games? Someone was losing.",
+  "Loser picks the next one. Winner picks the music.",
+  "Fresh board. The excuses can stay.",
   "Shuffling chairs. Yours is the comfy one.",
 ];
 

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme {
+/* static: games pick their hue by name at runtime, so every colour has to ship */
+@theme static {
   --color-*: initial;
   --color-white: #fff;
   --color-transparent: transparent;
