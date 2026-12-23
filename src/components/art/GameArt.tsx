@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { ChessPiece } from "@/games/chess/ChessPiece";
 import { PlayingCard } from "@/games/crazy-eights/PlayingCard";
+import { PEOPLE } from "@/games/guess-who/people";
+import { Portrait } from "@/games/guess-who/Portrait";
 import { HandSign } from "@/games/rock-paper-scissors/HandSign";
 import { Avatar } from "./Avatar";
 import { Token } from "./Token";
@@ -233,7 +235,61 @@ const COVERS: Record<string, ReactNode> = {
       <g className="lift"><PlayingCard card={7} x={76} y={18} width={88} height={123} /></g>
     </>
   ),
+  backgammon: (
+    <>
+      <rect x="14" y="-12" width="212" height="184" rx="12" fill="#8f5f39" /> <path d="M24 -2h90v164H24zM126 -2h90v164h-90z" fill="#f3e2c4" />
+      {[0, 1, 2].flatMap((i) => [24, 126].map((x) => <g key={`${x}${i}`}><path d={`M${x + i * 30} -2h30l-15 72z`} fill={i % 2 ? "#c98f7f" : "#9dbb8a"} /><path d={`M${x + i * 30} 162h30l-15-72z`} fill={i % 2 ? "#9dbb8a" : "#c98f7f"} /></g>))}
+      <Token seat={1} x={26} y={2} width={27} height={27} /> <Token seat={1} x={26} y={28} width={27} height={27} /> <Token seat={1} x={26} y={54} width={27} height={27} /> <Token seat={0} x={188} y={130} width={27} height={27} /> <Token seat={0} x={188} y={104} width={27} height={27} /> <Token seat={0} x={158} y={130} width={27} height={27} />
+      <g transform="translate(74 86) scale(.78) rotate(-10 30 30)"><Cube x={0} y={0} pips={[0, 2, 3, 5, 6, 8]} /></g>
+      <g className="lift"><g transform="translate(122 44) scale(.78) rotate(13 30 30)"><Cube x={0} y={0} pips={[0, 2, 3, 5, 6, 8]} /></g></g>
+    </>
+  ),
+  "nine-mens-morris": (
+    <>
+      <rect x="42" y="2" width="156" height="156" rx="12" fill="#ecd0a4" />
+      <g fill="none" stroke="#7a5233" strokeWidth="3.5" strokeLinejoin="round"><path d="M58 18h124v124H58zM79 39h82v82H79zM100 60h40v40h-40zM120 18v42M120 100v42M58 80h42M140 80h42" /></g>
+      <path d="M58 18h124" stroke="#e8a92f" strokeWidth="9" strokeLinecap="round" />
+      {[[58, 142], [79, 121], [120, 121], [182, 80], [161, 39]].map(([x, y], i) => <Token key={i} seat={i % 2 ? 0 : 1} x={x - 13} y={y - 13} width={26} height={26} />)}
+      <Token seat={0} x={45} y={5} width={26} height={26} /> <Token seat={0} x={107} y={5} width={26} height={26} />
+      <g className="lift"><Token seat={0} x={166} y={2} width={32} height={32} /></g>
+    </>
+  ),
+  "guess-who": (
+    <>
+      <g transform="rotate(-9 50 90)"><Face who={0} x={12} y={34} /></g> <g transform="rotate(9 190 90)"><Face who={6} x={160} y={34} /></g>
+      <g className="lift"><Face who={11} x={78} y={14} size={84} /></g>
+      <circle cx="176" cy="30" r="19" fill="#b9574f" /> <text x="176" y="42" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="31" fill="#fffaf0">?</text>
+    </>
+  ),
+  "word-duel": (
+    <>
+      {["TULIP", "SLIDE", "DUELS"].map((word, row) => [...word].map((letter, i) => {
+        const [fill, ink] = { h: ["#6f9160", "#fffaf0"], n: ["#f7da8c", "#46332c"], m: ["#d9c5bd", "#46332c"] }[["mhnmm", "nnmnn", "hhhhh"][row][i] as "h" | "n" | "m"];
+        const tile = <g key={`${row}${i}`}><rect x={24 + i * 39} y={13 + row * 46} width="36" height="40" rx="7" fill={fill} /><text x={42 + i * 39} y={42 + row * 46} textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="25" fill={ink}>{letter}</text></g>;
+        return row === 2 ? <g key={`${row}${i}`} className={i % 2 ? undefined : "lift"}>{tile}</g> : tile;
+      }))}
+    </>
+  ),
+  categories: (
+    <>
+      <rect x="74" y="12" width="136" height="146" rx="8" fill="#a9c6dc" transform="rotate(5 142 85)" /> <rect x="70" y="8" width="136" height="150" rx="8" fill="#fffaf0" transform="rotate(3 138 83)" />
+      <g transform="rotate(3 138 83)"><path d="M112 40h80M112 68h80M112 96h80M112 124h80" stroke="#7fafd6" strokeWidth="2.5" opacity=".7" /><g fill="none" stroke="#46332c" strokeWidth="4" strokeLinecap="round"><path d="M114 34q6-9 12 0t12 0 12 0 12 0M114 62q5-8 10 0t10 0 10 0M114 90q6-9 12 0t12 0 12 0" /></g><path d="M82 32l6 6 10-12M82 60l6 6 10-12M82 88l6 6 10-12" fill="none" stroke="#6f9160" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="90" cy="118" r="7" fill="none" stroke="#b9574f" strokeWidth="4" /></g>
+      <g className="lift"><g transform="rotate(-9 52 76)"><rect x="18" y="45" width="68" height="68" rx="15" fill="#8d3c46" /><rect x="18" y="40" width="68" height="68" rx="15" fill="#b4505a" /><text x="52" y="93" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="53" fill="#fffaf0">B</text></g></g>
+    </>
+  ),
+  "trivia-duel": (
+    <>
+      <path d="M0 130h240v30H0z" fill="#c4933a" opacity=".4" />
+      <Avatar id="owl" x={8} y={44} width={100} height={100} />
+      <g className="lift"><path d="M112 20h98a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14h-70l-26 20 4-20h-6a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#fffaf0" /><text x="161" y="79" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="62" fill="#b9574f">?!</text></g>
+      {[["#e58b7f", 128], ["#9dc087", 156], ["#7fafd6", 184], ["#b7a5e0", 212]].map(([fill, x], i) => <g key={x}><circle cx={x} cy="133" r="12" fill={fill as string} /><text x={x} y="139" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="15" fill="#46332c">{"ABCD"[i]}</text></g>)}
+    </>
+  ),
 };
+
+function Face({ who, x, y, size = 68 }: { who: number; x: number; y: number; size?: number }) {
+  return <g><rect x={x} y={y} width={size} height={size * 1.28} rx="9" fill="#fffaf0" /><rect x={x + 5} y={y + 5} width={size - 10} height={size - 10} rx="6" fill="#f7da8c" /><Portrait person={PEOPLE[who]} x={x + 5} y={y + 5} width={size - 10} height={size - 10} /><path d={`M${x + size * 0.28} ${y + size * 1.12}h${size * 0.44}`} stroke="#46332c" strokeWidth="5" strokeLinecap="round" opacity=".5" /></g>;
+}
 
 /** A Pentago block. One character per hole: 0, 1 or a space. */
 function Block({ x, y, marbles }: { x: number; y: number; marbles: string }) {

@@ -23,6 +23,7 @@ For development use `npm run dev`. Checks: `npm test`, `npm run typecheck`, `npm
 | `src/games/registry.ts` | Name, blurb, rules text, categories and options for every game. |
 | `src/components/play/` | The shared table: setup, coin toss, turns, undo, rematch, game over. |
 | `src/components/play/dice.tsx` | Dice that tumble, for any game that needs them. The board throws; the rules only see the numbers. |
+| `src/components/play/PassDevice.tsx`, `LetterKeys.tsx` | The "pass the screen" step for games with secrets, and the on-screen keyboard for word games. |
 | `src/lib/room.ts` | Players, results and settings, saved to `localStorage`. Scores and streaks are derived in `scores.ts`, trophies in `trophies.ts`. |
 
 ## Adding a game
@@ -32,3 +33,8 @@ For development use `npm run dev`. Checks: `npm test`, `npm run typecheck`, `npm
 2. Build the board: call `useGame(create, play)` and render inside `<GameTable>`. Turns, undo, scoring, sounds and the
    victory party come with it.
 3. Add it to `registry.ts`, `boards.ts` and `GameArt.tsx`.
+
+## Word list
+
+Word Duel accepts guesses from the [SCOWL](http://wordlist.aspell.net/) word lists. Keep the copyright notice at the top of
+`src/games/word-duel/dictionary.ts`.
