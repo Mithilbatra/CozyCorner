@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+
+  /* The room */
+  --color-paper: #fbf4e6;
+  --color-card: #fffcf5;
+  --color-ink: #46332c;
+  --color-soft: #755d51;
+  --color-line: #e8dac1;
+
+  /* Pastels: always carry dark `lid-ink` text, in both themes */
+  --color-sage: #b9cfa9;
+  --color-sage-deep: #6f9160;
+  --color-butter: #f7da8c;
+  --color-butter-deep: #c4933a;
+  --color-pink: #f0c2be;
+  --color-pink-deep: #c47770;
+  --color-lavender: #d1c5ea;
+  --color-lavender-deep: #8d7ab8;
+  --color-blue: #b8d5e9;
+  --color-blue-deep: #6695b8;
+  --color-lid-ink: #46332c;
+
+  --color-wood: #d6aa7c;
+  --color-wood-light: #e3bd93;
+  --color-wood-deep: #a97b50;
+  --color-berry: #b4505a;
+  --color-berry-deep: #863741;
+  --color-cream: #fffaf0;
+
+  /* The illustrated wall */
+  --color-wall: #fae8c9;
+  --color-wainscot: #b9cfa9;
+  --color-wainscot-line: #a3bd92;
+  --color-sky: #bfe0f0;
+  --color-sky-low: #fdf0d2;
+  --color-lamplight: #fff3c4;
+  --color-shelf: #bd8f64;
+
+  /* Seats */
+  --color-p1: #e58b7f;
+  --color-p1-deep: #b9574f;
+  --color-p2: #7fafd6;
+  --color-p2-deep: #3f7099;
+
+  --font-display: var(--font-grandstander), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --shadow-lift: 0 10px 24px -10px rgb(90 55 35 / 0.35);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #2b2329;
+  --color-card: #3a2f37;
+  --color-ink: #f8ecdc;
+  --color-soft: #cbb8ad;
+  --color-line: #55464f;
+  --color-sage: #9fba8f;
+  --color-butter: #e6c474;
+  --color-pink: #dca5a2;
+  --color-lavender: #b6a7d8;
+  --color-blue: #98bcd6;
+  --color-wood: #96694a;
+  --color-wood-light: #a97a58;
+  --color-wood-deep: #5e3f2d;
+  --color-wall: #43343f;
+  --color-wainscot: #52624c;
+  --color-wainscot-line: #435240;
+  --color-sky: #28305a;
+  --color-sky-low: #5b4f82;
+  --color-lamplight: #ffdf8f;
+  --color-shelf: #4b3529;
+  --shadow-lift: 0 10px 24px -8px rgb(0 0 0 / 0.55);
+}
+.night { display: none; }
+[data-theme="dark"] .night { display: inline; }
+[data-theme="dark"] .day { display: none; }
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display leading-[1.05] font-bold;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button, a, [role="radio"] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-butter);
+  }
+  dialog {
+    color: inherit;
+  }
+}
+
+/* Chunky buttons that press down like a game piece */
+@utility key {
+  @apply font-display inline-flex items-center justify-center gap-2 rounded-2xl px-5 pt-2.5 pb-2 text-base font-bold select-none;
+  --edge: var(--color-berry-deep);
+  background: var(--color-berry);
+  color: var(--color-cream);
+  box-shadow: 0 4px 0 var(--edge);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+  &:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+@utility key-plain {
+  --edge: var(--color-line);
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 4px 0 var(--edge), inset 0 0 0 2px var(--color-line);
+  &:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--edge), inset 0 0 0 2px var(--color-line);
+  }
+}
+
+/* A tabletop: planks, a rounded edge, a shadow underneath */
+@utility tabletop {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 118px, rgb(90 50 25 / 0.13) 118px 120px),
+    linear-gradient(var(--color-wood-light), var(--color-wood));
+  box-shadow: 0 10px 0 var(--color-wood-deep), 0 26px 34px -14px rgb(70 40 20 / 0.45);
+}
+
+/* The games cabinet: one plank under every row, however many boxes are on it */
+@utility shelves {
+  --box: 340px;
+  --step: calc(var(--box) + 48px);
+  grid-auto-rows: var(--box);
+  row-gap: 48px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  background-color: var(--color-shelf);
+  background-image: linear-gradient(
+    transparent 0 var(--box), var(--color-wood-light) 0 calc(var(--box) + 5px), var(--color-wood) 0 calc(var(--box) + 18px),
+    var(--color-wood-deep) 0 calc(var(--box) + 22px), rgb(50 25 10 / 0.28) 0, transparent 100%);
+  background-size: 100% var(--step);
+  background-position: 0 24px;
+  @media (width >= 640px) {
+    --box: 384px;
+  }
+}
+
+.chess-piece .detail {
+  stroke: var(--detail);
+  stroke-width: 3.5;
+}
+.chess-piece .dot {
+  fill: var(--detail);
+  stroke: none;
+}
+
+/* Small signs of life */
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0) scale(1.03, 0.97); } 30% { transform: translateY(-16px) scale(0.98, 1.03); } }
+@keyframes wave { 0%, 70%, 100% { transform: rotate(0); } 78%, 92% { transform: rotate(-9deg); } 85% { transform: rotate(7deg); } }
+@keyframes float { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes disc-drop { 0%, 38% { opacity: 0; transform: translateY(-64px); } 44% { opacity: 1; transform: translateY(-60px); } 55%, 100% { transform: translateY(0); } 60% { transform: translateY(-9px); } 65% { transform: translateY(0); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+
+.blink { animation: blink 5.5s infinite; transform-box: fill-box; transform-origin: center; }
+.sway { animation: sway 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+.bob { animation: bob 3.2s ease-in-out infinite; }
+.hop { animation: hop 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.wave { animation: wave 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.float { animation: float 3s ease-in-out infinite; }
+.steam { animation: float 3.4s ease-in-out infinite; }
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.twinkle { animation: twinkle 3s ease-in-out infinite; }
+.disc-drop { animation: disc-drop 5s cubic-bezier(0.5, 0, 0.9, 0.6) infinite; }
+.page-in { animation: page-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.pop-in { animation: pop-in 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+/* Dialogs fill the screen so confetti can fall over the whole room */
+dialog.room-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+}
+dialog.room-dialog::backdrop {
+  background: rgb(60 38 30 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Torn-off zigzag edge for the history receipt */
+.receipt {
+  --tooth: 9px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
+
+/* Box covers perk up when you reach for them */
+.lift { transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.group:hover .lift { transform: translateY(-9px); }
