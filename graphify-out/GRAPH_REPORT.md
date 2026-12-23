@@ -1,17 +1,17 @@
 # Graph Report - CozyCorner  (2026-12-23)
 
 ## Corpus Check
-- 80 files · ~28,654 words
+- 81 files · ~28,849 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 448 nodes · 1355 edges · 16 communities (15 shown, 1 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.85)
+- 451 nodes · 1360 edges · 20 communities (19 shown, 1 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `054b5441`
+- Built from commit: `611c9eb7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,17 +20,21 @@
 - room.ts
 - PlayScreen.tsx
 - ChessGame.tsx
-- Hero.tsx
+- registry.ts
 - play
 - compilerOptions
 - ConnectFourGame.tsx
 - BattleshipGame.tsx
-- other
+- MastermindGame.tsx
 - trophies.ts
 - The Little Game Room
 - CheckersGame.tsx
 - GameTable
-- DotsGame.tsx
+- usePlayers
+- GameArt.tsx
+- [game]/page.tsx
+- boards.ts
+- app/layout.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `Seat` - 34 edges
@@ -38,52 +42,52 @@
 3. `play()` - 33 edges
 4. `GameTable()` - 30 edges
 5. `react` - 27 edges
-6. `useGame()` - 24 edges
-7. `TurnState` - 24 edges
+6. `TurnState` - 24 edges
+7. `useGame()` - 24 edges
 8. `usePlayers()` - 22 edges
 9. `Avatar()` - 20 edges
 10. `useRoom()` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `GameOption` --references--> `Options`  [EXTRACTED]
+  src/games/registry.ts → src/games/types.ts
 - `longest()` --calls--> `streaks()`  [EXTRACTED]
   src/lib/trophies.ts → src/lib/scores.ts
-- `setRoom()` --indirect_call--> `room()`  [INFERRED]
-  src/lib/room.ts → src/lib/scores.test.ts
-- `Home()` --calls--> `Scoreboard()`  [EXTRACTED]
-  src/app/(room)/page.tsx → src/components/room/Scoreboard.tsx
-- `Home()` --calls--> `Trophies()`  [EXTRACTED]
-  src/app/(room)/page.tsx → src/components/room/Trophies.tsx
-- `Setup()` --calls--> `GameArt()`  [EXTRACTED]
-  src/components/play/PlayScreen.tsx → src/components/art/GameArt.tsx
+- `NotFound()` --calls--> `Pip()`  [EXTRACTED]
+  src/app/not-found.tsx → src/components/art/Pip.tsx
+- `Setup()` --calls--> `Pip()`  [EXTRACTED]
+  src/components/play/PlayScreen.tsx → src/components/art/Pip.tsx
+- `ShelfCorner()` --calls--> `Pip()`  [EXTRACTED]
+  src/components/room/GameShelf.tsx → src/components/art/Pip.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 1 thin omitted)
+## Communities (20 total, 1 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.06
-Nodes (39): eslintConfig, dependencies, chess.js@^1.4.0, framer-motion@^15.0.3, lucide-react@^1.96.0, next@16.5.3, react@19.3.1, react-dom@19.3.1 (+31 more)
+Cohesion: 0.05
+Nodes (44): eslintConfig, dependencies, chess.js@^1.4.0, framer-motion@^15.0.3, lucide-react@^1.96.0, next@16.5.3, react@19.3.1, react-dom@19.3.1 (+36 more)
 
 ### Community 1 - "room.ts"
-Cohesion: 0.08
-Nodes (43): lucide-react, react, RoomLayout(), FACES, SWEATERS, finish(), Header(), LINKS (+35 more)
+Cohesion: 0.10
+Nodes (42): lucide-react, react, NotFound(), RoomLayout(), Pip(), finish(), Header(), LINKS (+34 more)
 
 ### Community 2 - "PlayScreen.tsx"
-Cohesion: 0.14
-Nodes (24): framer-motion, PlayPage(), Avatar(), CoinToss(), Choice(), GameOver(), Pill(), PlayScreen() (+16 more)
+Cohesion: 0.19
+Nodes (17): Choice(), Over, Pill(), RowsPicker(), Setup(), Table, TableContext, GameInfo (+9 more)
 
 ### Community 3 - "ChessGame.tsx"
 Cohesion: 0.13
 Nodes (22): Captured(), ChessGame(), commit(), pieceOn(), tap(), Moves(), NAMES, PROMOTIONS (+14 more)
 
-### Community 4 - "Hero.tsx"
-Cohesion: 0.08
-Nodes (35): nextConfig, next, body, display, metadata, viewport, NotFound(), dynamicParams (+27 more)
+### Community 4 - "registry.ts"
+Cohesion: 0.22
+Nodes (11): nextConfig, next, AllGames(), metadata, GameBox(), GameShelf(), ShelfCorner(), SurpriseButton() (+3 more)
 
 ### Community 5 - "play"
-Cohesion: 0.11
-Nodes (27): toss(), useGame(), tap(), drop(), add(), submit(), createMemory(), flipCard() (+19 more)
+Cohesion: 0.08
+Nodes (38): toss(), GameTable(), SQUARE_BOARD, useGame(), useTable(), tap(), drop(), add() (+30 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.11
@@ -94,16 +98,16 @@ Cohesion: 0.17
 Nodes (17): Buddy(), HeroScene(), Mug(), NameCard(), COLOURS, EMBLEMS, Token(), player() (+9 more)
 
 ### Community 8 - "BattleshipGame.tsx"
-Cohesion: 0.22
-Nodes (24): Battle(), BattleshipGame(), cellName(), CELLS, Harbour(), rotate(), tap(), isUpright() (+16 more)
+Cohesion: 0.21
+Nodes (25): Battle(), BattleshipGame(), cellName(), CELLS, Harbour(), rotate(), tap(), isUpright() (+17 more)
 
-### Community 9 - "other"
-Cohesion: 0.10
-Nodes (39): Props, PassDevice(), SQUARE_BOARD, Table, useTable(), BattleState, ConnectFourState, DotsState (+31 more)
+### Community 9 - "MastermindGame.tsx"
+Cohesion: 0.25
+Nodes (14): COLOURS, complete(), createMastermind(), feedback(), Guess, PEGS, playPegs(), game() (+6 more)
 
 ### Community 10 - "trophies.ts"
-Cohesion: 0.15
-Nodes (14): EMBLEMS, TrophyCup(), Over, Trophies(), BOARDS, Hue, parseRoom(), earnedTrophies() (+6 more)
+Cohesion: 0.21
+Nodes (10): Home(), EMBLEMS, TrophyCup(), History(), Trophies(), Hue, Room, longest() (+2 more)
 
 ### Community 11 - "The Little Game Room"
 Cohesion: 0.40
@@ -114,12 +118,28 @@ Cohesion: 0.23
 Nodes (13): CheckersGame(), CheckersMove, CheckersState, createCheckers(), isDark(), legalMoves(), movesFor(), Piece (+5 more)
 
 ### Community 14 - "GameTable"
-Cohesion: 0.28
-Nodes (13): GameTable(), Cells, count(), createReversi(), DIRECTIONS, flipsFor(), judge(), placeDisc() (+5 more)
+Cohesion: 0.18
+Nodes (22): Props, BattleState, ConnectFourState, DotsState, MastermindState, NimState, Cells, count() (+14 more)
 
-### Community 15 - "DotsGame.tsx"
-Cohesion: 0.41
-Nodes (11): Boxes(), DotsGame(), cell(), draw(), createDots(), drawLine(), horizontal(), sides() (+3 more)
+### Community 15 - "usePlayers"
+Cohesion: 0.15
+Nodes (19): Avatar(), FACES, SWEATERS, CoinToss(), PassDevice(), GameOver(), Boxes(), DotsGame() (+11 more)
+
+### Community 16 - "GameArt.tsx"
+Cohesion: 0.27
+Nodes (9): HowToPlay(), metadata, COVERS, GameArt(), Rules(), Featured(), todaysGame(), noop() (+1 more)
+
+### Community 17 - "[game]/page.tsx"
+Cohesion: 0.25
+Nodes (9): dynamicParams, generateMetadata(), PlayPage(), Props, PlayScreen(), begin(), rematch(), findGame() (+1 more)
+
+### Community 18 - "boards.ts"
+Cohesion: 0.36
+Nodes (6): BOARDS, parseRoom(), earnedTrophies(), ids(), noon, room()
+
+### Community 19 - "app/layout.tsx"
+Cohesion: 0.29
+Nodes (4): body, display, metadata, viewport
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -127,17 +147,17 @@ Nodes (11): Boxes(), DotsGame(), cell(), draw(), createDots(), drawLine(), horiz
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `room.ts` to `package.json`, `PlayScreen.tsx`, `ChessGame.tsx`, `Hero.tsx`, `play`, `ConnectFourGame.tsx`, `BattleshipGame.tsx`, `other`, `trophies.ts`, `CheckersGame.tsx`?**
+- **Why does `react` connect `room.ts` to `package.json`, `PlayScreen.tsx`, `ChessGame.tsx`, `registry.ts`, `play`, `ConnectFourGame.tsx`, `BattleshipGame.tsx`, `MastermindGame.tsx`, `CheckersGame.tsx`, `usePlayers`, `GameArt.tsx`, `boards.ts`?**
   _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.06155632984901278 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `Hero.tsx` to `package.json`, `room.ts`, `PlayScreen.tsx`, `trophies.ts`?**
+  _Cohesion score 0.05272108843537415 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `registry.ts` to `package.json`, `room.ts`, `PlayScreen.tsx`, `GameArt.tsx`, `[game]/page.tsx`, `boards.ts`, `app/layout.tsx`?**
   _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Should `room.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08365384615384615 - nodes in this community are weakly interconnected._
-- **Why does `other()` connect `other` to `room.ts`, `PlayScreen.tsx`, `ChessGame.tsx`, `play`, `ConnectFourGame.tsx`, `BattleshipGame.tsx`, `CheckersGame.tsx`, `GameTable`, `DotsGame.tsx`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **Should `PlayScreen.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09717514124293786 - nodes in this community are weakly interconnected._
+- **Why does `other()` connect `BattleshipGame.tsx` to `room.ts`, `PlayScreen.tsx`, `ChessGame.tsx`, `play`, `ConnectFourGame.tsx`, `MastermindGame.tsx`, `CheckersGame.tsx`, `GameTable`, `usePlayers`, `[game]/page.tsx`?**
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Should `ChessGame.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13118279569892474 - nodes in this community are weakly interconnected._
+- **Should `play` be split into smaller, more focused modules?**
+  _Cohesion score 0.08078431372549019 - nodes in this community are weakly interconnected._
