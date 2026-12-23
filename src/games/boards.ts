@@ -23,4 +23,10 @@ export const BOARDS: Record<string, ComponentType> = {
   "shut-the-box": dynamic(() => import("./shut-the-box/BoxGame")),
   hangman: dynamic(() => import("./hangman/HangmanGame")),
   "crazy-eights": dynamic(() => import("./crazy-eights/EightsGame")),
+  backgammon: dynamic(() => import("./backgammon/BackgammonGame")),
+  "nine-mens-morris": dynamic(() => import("./nine-mens-morris/MorrisGame")),
+  "guess-who": dynamic(() => import("./guess-who/GuessWhoGame")),
+  "word-duel": dynamic(() => import("./word-duel/DuelGame")),
+  categories: dynamic(() => import("./categories/CategoriesGame")),
+  "trivia-duel": dynamic(() => import("./trivia-duel/TriviaGame")),
 };

@@ -31,6 +31,9 @@ export interface GameOption {
   choices?: { value: string | number; label: string }[];
 }
 
+/** Named here so the shelf doesn’t have to load the whole question bank. */
+export const TRIVIA_TOPICS = ["General knowledge", "Geography", "Science", "Sports", "Movies", "History", "Technology"];
+
 /** Every game on the shelf. To add one: an entry here, its board in boards.ts and its cover in GameArt. */
 export const GAMES: GameInfo[] = [
   {
@@ -250,7 +253,7 @@ export const GAMES: GameInfo[] = [
     slug: "sos",
     name: "SOS",
     blurb: "Three letters. Endless arguments.",
-    goal: "Spell SOS more often than the other player.",
+    goal: "Spell the most SOSes.",
     minutes: "5–15 min",
     hue: "lavender",
     categories: ["Quick Games", "Family Games"],
@@ -395,6 +398,119 @@ export const GAMES: GameInfo[] = [
     ],
     options: [
       { key: "cards", label: "Cards to start with", initial: 7, choices: [5, 7, 9].map((n) => ({ value: n, label: `${n}` })) },
+    ],
+  },
+  {
+    slug: "backgammon",
+    name: "Backgammon",
+    blurb: "Five thousand years of blaming the dice.",
+    goal: "Walk all 15 checkers home, then off the board.",
+    minutes: "15–30 min",
+    hue: "butter",
+    categories: ["Strategy", "Classic Games"],
+    rules: [
+      "Player 1 walks anticlockwise to the bottom right, Player 2 clockwise to the top right. The number under your name is how far you have left.",
+      "Roll two dice and move a checker for each one. You can use both on the same checker. A double gives you four moves.",
+      "Land on any point except one held by two or more rival checkers.",
+      "Land on a rival standing alone and it goes to the bar, in the middle. A checker on the bar must come back in on the far side before anything else of yours moves.",
+      "Use both dice if you possibly can. If only one will go, it has to be the larger. You can undo until you press Done.",
+      "When all 15 are in your home corner, take them off with exact numbers. A number bigger than you need takes off your furthest checker.",
+      "First to clear all 15 wins. If the other player hasn’t taken any off, that’s a gammon.",
+    ],
+  },
+  {
+    slug: "nine-mens-morris",
+    name: "Nine Men’s Morris",
+    blurb: "Romans played this instead of checking their phones.",
+    goal: "Make rows of three to take their pieces.",
+    minutes: "10–20 min",
+    hue: "sage",
+    categories: ["Strategy", "Classic Games", "Brain Teasers"],
+    rules: [
+      "First, take turns placing your nine pieces on any empty dots.",
+      "Three in a row along a line is a mill. Make one and you take a rival piece off the board.",
+      "Pieces in a mill are safe, unless every rival piece is in one.",
+      "When all the pieces are down, slide one along a line to a neighbouring dot each turn. You can open a mill and close it again for another capture.",
+      "Down to three pieces? Yours can fly to any empty dot.",
+      "You win when your rival has two pieces left or can’t move. Fifty turns each without a capture is a draw.",
+    ],
+  },
+  {
+    slug: "guess-who",
+    name: "Guess Who?",
+    blurb: "Rude questions about hats, asked politely.",
+    goal: "Work out who the other player is hiding.",
+    minutes: "5–10 min",
+    hue: "lavender",
+    categories: ["Family Games", "Brain Teasers", "Quick Games"],
+    starter: "Who asks first?",
+    rules: [
+      "You each get a secret person. Look at your card while the other player looks away, and remember who you are.",
+      "On your turn, ask one yes or no question out loud, like “Is your person wearing a hat?” The other player answers truthfully.",
+      "Tap the faces it rules out to turn them down. Tap one again to bring it back.",
+      "Then end your turn. The board swaps to show the other player’s faces.",
+      "Sure who it is? Press “I know who it is!” and choose. Get it right and you win. Get it wrong and you lose, so be sure.",
+      "If you forget your person, check your card again. The screen has to be passed to you first.",
+    ],
+  },
+  {
+    slug: "word-duel",
+    name: "Word Duel",
+    blurb: "Same word. Same six tries. Very different faces.",
+    goal: "Find the hidden word in fewer guesses.",
+    minutes: "5–10 min",
+    hue: "pink",
+    categories: ["Brain Teasers", "Quick Games"],
+    starter: "Who solves it first?",
+    rules: [
+      "You both solve the same five-letter word, one after the other, on your own boards.",
+      "Type a real word and press Enter. You get six tries.",
+      "Green means the letter is in the right place. Yellow means it’s in the word, but somewhere else. Grey means it isn’t there, or not that many times.",
+      "When the first player is done, hide the board and pass the screen. No hints, no humming.",
+      "Fewer guesses wins. The same number is a draw, and so is nobody finding it.",
+    ],
+  },
+  {
+    slug: "categories",
+    name: "Categories",
+    blurb: "Name an animal beginning with K. Quickly. No, not “kow”.",
+    goal: "Think of answers nobody else will.",
+    minutes: "5–15 min",
+    hue: "blue",
+    categories: ["Family Games", "Brain Teasers", "Quick Games"],
+    starter: "Who writes first?",
+    rules: [
+      "Each round has one letter and six topics. Write something for each that starts with the letter.",
+      "Take turns with the screen. The clock starts when you tap, and whatever you’ve written when it runs out is what counts.",
+      "“The” and “a” don’t matter: The Lion King works for L, and for T.",
+      "Then check the answers together. Tap one to cross it out if you both agree it’s nonsense.",
+      "An answer nobody else had scores 10. The same answer scores 5 each. Blanks and wrong letters score nothing.",
+      "Most points after the last round wins.",
+    ],
+    options: [
+      { key: "rounds", label: "How many rounds?", initial: 3, choices: [{ value: 1, label: "One" }, { value: 3, label: "Three" }, { value: 5, label: "Five" }] },
+      { key: "seconds", label: "Time to write", initial: 90, choices: [60, 90, 120].map((n) => ({ value: n, label: `${n} seconds` })) },
+    ],
+  },
+  {
+    slug: "trivia-duel",
+    name: "Trivia Duel",
+    blurb: "Finally, a use for everything you half remember.",
+    goal: "Get more questions right than the other player.",
+    minutes: "5–10 min",
+    hue: "butter",
+    categories: ["Brain Teasers", "Family Games", "Quick Games"],
+    starter: "Who answers first?",
+    rules: [
+      "Take turns answering a question. Each has four answers and only one is right.",
+      "In every round you both get a question on the same topic, so it’s fair.",
+      "Your first tap is your answer. The right one is shown before you move on.",
+      "Most right answers at the end wins. Level scores are a draw.",
+      "No phones. Pip is watching.",
+    ],
+    options: [
+      { key: "topic", label: "What about?", initial: "all", choices: [{ value: "all", label: "A bit of everything" }, ...TRIVIA_TOPICS.map((t) => ({ value: t, label: t }))] },
+      { key: "questions", label: "Questions each", initial: 5, choices: [5, 8, 10].map((n) => ({ value: n, label: `${n}` })) },
     ],
   },
 ];

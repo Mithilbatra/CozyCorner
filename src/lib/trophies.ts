@@ -1,6 +1,6 @@
 import type { Room } from "./room";
 import { streaks } from "./scores";
-import type { Hue } from "@/games/registry";
+import { GAMES, type Hue } from "@/games/registry";
 
 export interface Trophy {
   id: string;
@@ -21,11 +21,15 @@ export const TROPHIES: Trophy[] = [
   { id: "furniture", name: "Part of the furniture", how: "Finish 50 games", hue: "lavender", earned: (r) => r.results.length >= 50 },
   { id: "taster", name: "Taste tester", how: "Try 5 different games", hue: "pink", earned: (r) => played(r) >= 5 },
   { id: "shelf", name: "Cleared the shelf", how: "Try 10 different games", hue: "blue", earned: (r) => played(r) >= 10 },
+  { id: "cupboard", name: "Emptied the cupboard", how: "Try every single game", hue: "sage", earned: (r) => played(r) >= GAMES.length },
   { id: "roll", name: "On a roll", how: "Win 3 in a row", hue: "butter", earned: (r) => longest(r) >= 3 },
   { id: "unstoppable", name: "Somebody stop them", how: "Win 5 in a row", hue: "pink", earned: (r) => longest(r) >= 5 },
   { id: "chess", name: "Kitchen grandmaster", how: "Win at Chess", hue: "sage", earned: won("chess") },
   { id: "admiral", name: "Bathtub admiral", how: "Win at Battleship", hue: "blue", earned: won("battleship") },
   { id: "sleuth", name: "Biscuit-tin sleuth", how: "Win at Mastermind", hue: "lavender", earned: won("mastermind") },
+  { id: "socks", name: "Lucky socks", how: "Win at Backgammon", hue: "pink", earned: won("backgammon") },
+  { id: "words", name: "Walking dictionary", how: "Win at Word Duel", hue: "butter", earned: won("word-duel") },
+  { id: "quiz", name: "Sofa professor", how: "Win at Trivia Duel", hue: "blue", earned: won("trivia-duel") },
   { id: "peace", name: "Peace treaty", how: "Finish on a draw", hue: "sage", earned: (r) => r.results.some((g) => g.winner === null) },
   {
     id: "owls", name: "Night owls", how: "Finish a game after 10 pm", hue: "lavender",

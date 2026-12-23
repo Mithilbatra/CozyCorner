@@ -1,3 +1,4 @@
+import { shuffle } from "../shuffle";
 import { other, type Options, type Outcome, type Seat, type TurnState } from "../types";
 
 /** Cards are 0–51: thirteen of each suit in turn, ace to king. */
@@ -24,15 +25,6 @@ export interface EightsState extends TurnState {
 }
 
 export type EightsMove = { card: number; suit?: number } | "draw" | "pass";
-
-function shuffle(cards: number[], random: () => number) {
-  const mixed = [...cards];
-  for (let i = mixed.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
-  }
-  return mixed;
-}
 
 export function createEights(first: Seat, options: Options, random: () => number = Math.random): EightsState {
   const size = Number(options.cards);
