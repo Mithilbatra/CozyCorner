@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Seat } from "@/games/types";
+import type { Outcome, Seat } from "@/games/types";
 
 export const AVATARS = [
   "bear", "frog", "cat", "bunny", "fox", "panda", "chick", "pig", "koala", "penguin", "owl", "dog",
@@ -22,6 +22,8 @@ export interface Result {
   players: [string, string];
   /** Member id, or null for a draw. */
   winner: string | null;
+  /** How it ended, e.g. "12 boxes to 4". Missing from games saved before this was kept. */
+  reason?: string;
 }
 
 /** Everything we remember. Scores, streaks and trophies are all worked out from `results`. */
@@ -61,7 +63,7 @@ export function parseRoom(raw: string | null): Room {
       members,
       seats: seats && known(seats[0]) && known(seats[1]) && seats[0] !== seats[1] ? seats : [members[0].id, members[1].id],
       results: (Array.isArray(saved.results) ? saved.results : []).filter(
-        (r) => typeof r?.game === "string" && typeof r.at === "number" && Array.isArray(r.players) && r.players.every(known),
+        (r) => typeof r?.game === "string" && typeof r.at === "number" && Array.isArray(r.players) && r.players.every(known) && ["string", "undefined"].includes(typeof r.reason),
       ),
       muted: saved.muted === true,
       dark: saved.dark === true,
@@ -165,7 +167,7 @@ export function addMember(seat: Seat) {
   seatMember(seat, id);
 }
 
-export const addResult = (game: string, winner: Seat | null) =>
+export const addResult = (game: string, { winner, reason }: Outcome) =>
   setRoom((r) => ({
     results: [
       ...r.results,
@@ -175,6 +177,7 @@ export const addResult = (game: string, winner: Seat | null) =>
         at: Date.now(),
         players: r.seats,
         winner: winner === null ? null : r.seats[winner],
+        reason,
       },
     ],
   }));

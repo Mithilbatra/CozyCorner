@@ -19,6 +19,9 @@ const SOUNDS = {
   scribble: [[480, 760, 0, 0.07, 0.08, "sawtooth"], [760, 520, 0.08, 0.07, 0.06, "sawtooth"]],
   splash: [[900, 160, 0, 0.18, 0.14, "sine"], [500, 90, 0.08, 0.24, 0.12, "sine"]],
   boom: [[170, 40, 0, 0.4, 0.5, "triangle"], [420, 60, 0, 0.14, 0.14, "sawtooth"], [90, 35, 0.1, 0.4, 0.35, "sine"]],
+  // Dice clattering to a stop, in time with the tumbling cube.
+  dice: [0, 0.09, 0.2, 0.33, 0.52].map((start, i): Note => [1500 - i * 130, 620, start, 0.035, 0.16 - i * 0.015, "square"]),
+  bust: [[330, 300, 0, 0.16, 0.2, "triangle"], [247, 150, 0.15, 0.4, 0.2, "triangle"]],
   check: [[620, 620, 0, 0.12, 0.18, "triangle"], [830, 830, 0.11, 0.18, 0.18, "triangle"]],
   undo: [[380, 520, 0, 0.09, 0.14, "sine"]],
   toss: [[900, 1500, 0, 0.12, 0.12, "sine"], [1500, 900, 0.7, 0.1, 0.08, "sine"], [1250, 1250, 0.95, 0.25, 0.12, "triangle"]],

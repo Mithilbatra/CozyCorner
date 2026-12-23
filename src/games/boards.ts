@@ -13,4 +13,9 @@ export const BOARDS: Record<string, ComponentType> = {
   nim: dynamic(() => import("./nim/NimGame")),
   "memory-match": dynamic(() => import("./memory-match/MemoryGame")),
   mastermind: dynamic(() => import("./mastermind/MastermindGame")),
+  mancala: dynamic(() => import("./mancala/MancalaGame")),
+  gomoku: dynamic(() => import("./gomoku/GomokuGame")),
+  sos: dynamic(() => import("./sos/SosGame")),
+  "pig-dice": dynamic(() => import("./pig-dice/PigGame")),
+  "rock-paper-scissors": dynamic(() => import("./rock-paper-scissors/RpsGame")),
 };

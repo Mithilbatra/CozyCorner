@@ -1,6 +1,6 @@
 import type { Options } from "./types";
 
-export const CATEGORIES = ["Strategy", "Quick Games", "Classic Games", "Brain Teasers"] as const;
+export const CATEGORIES = ["Strategy", "Family Games", "Quick Games", "Classic Games", "Brain Teasers"] as const;
 export type Category = (typeof CATEGORIES)[number];
 export type Hue = "sage" | "butter" | "pink" | "lavender" | "blue";
 
@@ -17,6 +17,8 @@ export interface GameInfo {
   rules: string[];
   /** Asked before the first turn. Defaults to "Who goes first?" */
   starter?: string;
+  /** Set when chance picks who starts instead; this line says so. */
+  luckyStart?: string;
   options?: GameOption[];
 }
 
@@ -206,6 +208,100 @@ export const GAMES: GameInfo[] = [
     options: [
       { key: "guesses", label: "Guesses allowed", initial: 10, choices: [8, 10, 12].map((n) => ({ value: n, label: `${n}` })) },
       { key: "repeats", label: "Can the code repeat a colour?", initial: "yes", choices: [{ value: "yes", label: "Yes" }, { value: "no", label: "No, easier" }] },
+    ],
+  },
+  {
+    slug: "mancala",
+    name: "Mancala",
+    blurb: "Gardening, but with grudges.",
+    goal: "Get the most stones into your store.",
+    minutes: "10 min",
+    hue: "butter",
+    categories: ["Strategy", "Classic Games", "Family Games"],
+    rules: [
+      "Player 1 owns the bottom row and the store on the right. Player 2 owns the top row and the store on the left.",
+      "Pick one of your pits. Its stones are dropped one by one into the next pits, anticlockwise, including your own store but never your rival’s.",
+      "If your last stone lands in your store, go again.",
+      "If your last stone lands in an empty pit of yours, you capture it and everything in the pit opposite. There has to be something there to capture.",
+      "When one row is completely empty the game ends, and stones left in the other row go to its owner. Most stones wins.",
+    ],
+    options: [
+      { key: "stones", label: "Stones in each pit", initial: 4, choices: [3, 4, 5, 6].map((n) => ({ value: n, label: `${n}` })) },
+    ],
+  },
+  {
+    slug: "gomoku",
+    name: "Gomoku",
+    blurb: "Tic-tac-toe went to university.",
+    goal: "Line up five of your stones in a row.",
+    minutes: "10–20 min",
+    hue: "sage",
+    categories: ["Strategy", "Classic Games"],
+    starter: "Who plays black, and goes first?",
+    rules: [
+      "Black starts. Take turns placing one stone where two lines cross. Stones never move.",
+      "Five in a row wins: across, up and down, or on a diagonal. More than five counts too.",
+      "Watch for a row of three with space at both ends. Leave it alone and it becomes a four you can’t stop.",
+      "If all 225 points are full with no five, it’s a draw, and you both deserve a biscuit.",
+    ],
+  },
+  {
+    slug: "sos",
+    name: "SOS",
+    blurb: "Three letters. Endless arguments.",
+    goal: "Spell SOS more often than the other player.",
+    minutes: "5–15 min",
+    hue: "lavender",
+    categories: ["Quick Games", "Family Games"],
+    rules: [
+      "On your turn, choose S or O and write it in any empty square.",
+      "Finish an S-O-S in a straight line, across, down or diagonal, and you score a point and go again.",
+      "One letter can finish several at once. They all count.",
+      "It doesn’t matter who wrote the other letters. Whoever finishes the word gets the point.",
+      "When the page is full, most points wins.",
+    ],
+    options: [
+      { key: "size", label: "How big?", initial: 5, choices: [4, 5, 6, 7, 8].map((n) => ({ value: n, label: `${n} × ${n}` })) },
+    ],
+  },
+  {
+    slug: "pig-dice",
+    name: "Pig Dice",
+    blurb: "Just one more roll. Famous last words.",
+    goal: "Bank enough points before your luck runs out.",
+    minutes: "5–10 min",
+    hue: "pink",
+    categories: ["Quick Games", "Family Games"],
+    rules: [
+      "Roll as many times as you dare. Everything you roll goes into the pot.",
+      "Hold to bank the pot. Banked points are safe, and it’s the other player’s turn.",
+      "Roll a one and the pig eats the whole pot. Your turn is over.",
+      "With two dice, a single one loses the pot. Two ones lose everything you’ve banked as well.",
+      "First to bank the winning score wins.",
+    ],
+    options: [
+      { key: "dice", label: "How many dice?", initial: 1, choices: [{ value: 1, label: "One" }, { value: 2, label: "Two, riskier" }] },
+      { key: "target", label: "Points to win", initial: 50, choices: [25, 50, 100, 200].map((n) => ({ value: n, label: `${n}` })) },
+    ],
+  },
+  {
+    slug: "rock-paper-scissors",
+    name: "Rock Paper Scissors",
+    blurb: "The official way to decide who does the dishes.",
+    goal: "Out-guess the other player, round after round.",
+    minutes: "2–5 min",
+    hue: "blue",
+    categories: ["Quick Games", "Classic Games", "Family Games"],
+    luckyStart: "Pip picks who chooses first.",
+    rules: [
+      "One at a time, choose a hand in secret while the other person looks away. Then both hands are shown together.",
+      "Rock beats scissors, scissors beat paper, paper beats rock.",
+      "The same hand twice is a draw. Drawn rounds don’t count, so play another.",
+      "Win more than half the rounds to take the tournament. A best of ten can end five all.",
+      "You take turns choosing first. It makes no difference, but it feels fair.",
+    ],
+    options: [
+      { key: "best", label: "How long?", initial: 3, choices: [3, 5, 10].map((n) => ({ value: n, label: `Best of ${n}` })) },
     ],
   },
 ];

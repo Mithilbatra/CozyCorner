@@ -22,6 +22,7 @@ For development use `npm run dev`. Checks: `npm test`, `npm run typecheck`, `npm
 | `src/games/<slug>/*Game.tsx` | The board for that game. |
 | `src/games/registry.ts` | Name, blurb, rules text, categories and options for every game. |
 | `src/components/play/` | The shared table: setup, coin toss, turns, undo, rematch, game over. |
+| `src/components/play/dice.tsx` | Dice that tumble, for any game that needs them. The board throws; the rules only see the numbers. |
 | `src/lib/room.ts` | Players, results and settings, saved to `localStorage`. Scores and streaks are derived in `scores.ts`, trophies in `trophies.ts`. |
 
 ## Adding a game

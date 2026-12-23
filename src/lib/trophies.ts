@@ -1,6 +1,6 @@
 import type { Room } from "./room";
 import { streaks } from "./scores";
-import { GAMES, type Hue } from "@/games/registry";
+import type { Hue } from "@/games/registry";
 
 export interface Trophy {
   id: string;
@@ -20,7 +20,7 @@ export const TROPHIES: Trophy[] = [
   { id: "regulars", name: "The regulars", how: "Finish 10 games", hue: "sage", earned: (r) => r.results.length >= 10 },
   { id: "furniture", name: "Part of the furniture", how: "Finish 50 games", hue: "lavender", earned: (r) => r.results.length >= 50 },
   { id: "taster", name: "Taste tester", how: "Try 5 different games", hue: "pink", earned: (r) => played(r) >= 5 },
-  { id: "shelf", name: "Cleared the shelf", how: "Try every game", hue: "blue", earned: (r) => played(r) >= GAMES.length },
+  { id: "shelf", name: "Cleared the shelf", how: "Try 10 different games", hue: "blue", earned: (r) => played(r) >= 10 },
   { id: "roll", name: "On a roll", how: "Win 3 in a row", hue: "butter", earned: (r) => longest(r) >= 3 },
   { id: "unstoppable", name: "Somebody stop them", how: "Win 5 in a row", hue: "pink", earned: (r) => longest(r) >= 5 },
   { id: "chess", name: "Kitchen grandmaster", how: "Win at Chess", hue: "sage", earned: won("chess") },

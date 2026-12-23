@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChessPiece } from "@/games/chess/ChessPiece";
+import { HandSign } from "@/games/rock-paper-scissors/HandSign";
 import { Avatar } from "./Avatar";
 import { Token } from "./Token";
 
@@ -135,7 +136,64 @@ const COVERS: Record<string, ReactNode> = {
       <g fill="none" stroke="#b4505a" strokeWidth="4"><circle cx="186" cy="102" r="5" fill="#b4505a" /><circle cx="201" cy="102" r="5" fill="#b4505a" /><circle cx="186" cy="118" r="5" /><circle cx="201" cy="118" r="2" stroke="#d8c5b0" /></g>
     </>
   ),
+  mancala: (
+    <>
+      <path d="M0 128h240v32H0z" fill="#c4933a" opacity=".45" />
+      <rect x="10" y="46" width="220" height="96" rx="34" fill="#946239" /> <rect x="10" y="40" width="220" height="94" rx="34" fill="#c08d5f" />
+      <g fill="#8f5f39"><rect x="20" y="54" width="28" height="66" rx="14" /><rect x="192" y="54" width="28" height="66" rx="14" />{[0, 1, 2, 3].map((i) => <g key={i}><ellipse cx={70 + i * 33.5} cy="67" rx="14" ry="13" /><ellipse cx={70 + i * 33.5} cy="107" rx="14" ry="13" /></g>)}</g>
+      {[[64, 64, 0], [75, 71, 1], [101, 66, 2], [138, 70, 3], [131, 63, 0], [170, 67, 4], [66, 110, 4], [76, 104, 2], [104, 107, 1], [99, 101, 3], [34, 72, 0], [30, 86, 3], [38, 98, 1], [33, 109, 2], [206, 80, 4], [202, 94, 2], [210, 106, 0]].map(([x, y, c]) => <Pebble key={`${x}${y}`} x={x} y={y} c={c} />)}
+      <g className="lift"><Pebble x={137} y={88} c={4} /><Pebble x={150} y={40} c={1} /><Pebble x={163} y={18} c={0} /></g>
+    </>
+  ),
+  gomoku: (
+    <>
+      <rect x="28" y="-20" width="184" height="200" fill="#e8c48f" />
+      <path d="M28 20h184M28 50h184M28 80h184M28 110h184M28 140h184M60 0v160M90 0v160M120 0v160M150 0v160M180 0v160" stroke="#8a5f3a" strokeWidth="2.5" />
+      {[[60, 20, 1], [90, 50, 1], [120, 80, 1], [150, 110, 1], [90, 20, 0], [120, 50, 0], [90, 80, 0], [150, 80, 0], [120, 110, 0], [60, 110, 0]].map(([x, y, black]) => <Go key={`${x}-${y}`} x={x} y={y} black={!!black} />)}
+      <g className="lift"><circle cx="180" cy="140" r="19" fill="none" stroke="#e8a92f" strokeWidth="5" /><Go x={180} y={140} black /></g>
+    </>
+  ),
+  sos: (
+    <>
+      <rect x="46" y="8" width="148" height="148" rx="8" fill="#fffaf0" transform="rotate(-3 120 80)" />
+      <g transform="rotate(-3 120 80)">
+        <path d="M95 14v136M145 14v136M52 57h136M52 107h136" stroke="#46332c" strokeWidth="3" opacity=".25" />
+        <g fontFamily="var(--font-display)" fontWeight="700" fontSize="46" fill="#46332c" textAnchor="middle"><text x="70" y="50">S</text><text x="120" y="99">O</text><text x="170" y="149">S</text><text x="170" y="50" opacity=".45">O</text><text x="70" y="149" opacity=".45">S</text></g>
+        <path className="lift" d="M62 26L178 142" stroke="#b9574f" strokeWidth="8" strokeLinecap="round" opacity=".85" />
+      </g>
+    </>
+  ),
+  "pig-dice": (
+    <>
+      <path d="M0 124h240v36H0z" fill="#c47770" opacity=".45" />
+      <Avatar id="pig" x={14} y={20} width={128} height={128} />
+      <g transform="rotate(-9 174 106)"><Cube x={144} y={76} pips={[0, 2, 4, 6, 8]} /></g>
+      <g className="lift"><g transform="rotate(14 186 42)"><Cube x={160} y={14} pips={[4]} /></g></g>
+    </>
+  ),
+  "rock-paper-scissors": (
+    <>
+      <circle cx="120" cy="86" r="70" fill="#fffaf0" opacity=".5" />
+      <g transform="rotate(-14 52 100)"><HandSign hand="rock" seat={0} x={6} y={46} width={92} height={101} /></g>
+      <g transform="rotate(14 190 100)"><HandSign hand="scissors" seat={0} x={144} y={46} width={92} height={101} /></g>
+      <g className="lift"><HandSign hand="paper" seat={1} x={66} y={14} width={110} height={121} /></g>
+    </>
+  ),
 };
+
+function Pebble({ x, y, c }: { x: number; y: number; c: number }) {
+  const [fill, edge] = [["#e58b7f", "#b9574f"], ["#7fafd6", "#3f7099"], ["#f4cf74", "#b98427"], ["#9dc087", "#5d7f4f"], ["#b7a5e0", "#6b57a3"]][c];
+  return <g><circle cx={x} cy={y + 1.5} r="7.5" fill={edge} /><circle cx={x} cy={y} r="7" fill={fill} /><path d={`M${x - 4} ${y - 1}a4.5 4.5 0 0 1 4-4`} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7" /></g>;
+}
+
+function Go({ x, y, black }: { x: number; y: number; black: boolean }) {
+  return <g><circle cx={x} cy={y + 2} r="14" fill={black ? "#2f252b" : "#c9b594"} /><circle cx={x} cy={y} r="13.5" fill={black ? "#4e4048" : "#fffaf0"} /><path d={`M${x - 8} ${y - 3}a9 9 0 0 1 8-7`} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity={black ? 0.4 : 0.9} /></g>;
+}
+
+/** A die, 60 across. Pips are numbered 0–8 like a phone keypad. */
+function Cube({ x, y, pips }: { x: number; y: number; pips: number[] }) {
+  return <g><rect x={x} y={y + 5} width="60" height="60" rx="14" fill="#d8c3a2" /><rect x={x} y={y} width="60" height="60" rx="14" fill="#fffaf0" />{pips.map((p) => <circle key={p} cx={x + 15 + (p % 3) * 15} cy={y + 15 + Math.floor(p / 3) * 15} r={pips.length === 1 ? 8 : 5.5} fill={pips.length === 1 ? "#b4505a" : "#46332c"} />)}</g>;
+}
 
 export const GameArt = ({ slug, className }: { slug: string; className?: string }) => (
   <svg viewBox="0 0 240 160" className={`rounded-2xl ${className ?? ""}`} aria-hidden>
