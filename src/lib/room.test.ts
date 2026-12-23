@@ -13,10 +13,10 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("the room", () => {
   it("saves wins on a plain http address", () => {
-    store.addResult("chess", 0);
-    store.addResult("chess", null);
+    store.addResult("chess", { winner: 0, reason: "Checkmate" });
+    store.addResult("chess", { winner: null, reason: "Stalemate" });
     const { results } = store.getRoom();
-    expect(results.map((r) => r.winner)).toEqual(["p1", null]);
+    expect(results.map((r) => [r.winner, r.reason])).toEqual([["p1", "Checkmate"], [null, "Stalemate"]]);
     expect(new Set(results.map((r) => r.id)).size).toBe(2);
   });
 
@@ -36,7 +36,7 @@ describe("the room", () => {
     store.editMember(mum, { name: "Mum" });
     store.addMember(0);
     const unnamed = store.getRoom().seats[0];
-    store.addResult("nim", 0);
+    store.addResult("nim", { winner: 0, reason: "Took the very last stick" });
     store.addMember(0);
     expect(store.getRoom().members.map((m) => m.id)).toEqual(expect.arrayContaining([mum, unnamed]));
   });

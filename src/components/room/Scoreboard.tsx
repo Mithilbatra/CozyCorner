@@ -85,7 +85,7 @@ export function History() {
                   <span className="flex min-w-0 items-center gap-1.5 font-bold">
                     {winner ? <><Avatar id={winner.avatar} className="size-6 shrink-0" /> <span className="max-w-28 truncate">{winner.name}</span></> : "Draw"}
                   </span>
-                  <span className="truncate text-sm">{names.join(" vs ")}</span>
+                  <span className="truncate text-sm">{names.join(" vs ")}{r.reason && `. ${r.reason}`}</span>
                   <time className="text-right text-sm" dateTime={new Date(r.at).toISOString()}>
                     {new Date(r.at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
                   </time>

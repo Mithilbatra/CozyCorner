@@ -60,7 +60,7 @@ export function PlayScreen({ slug }: { slug: string }) {
       return setOver({ outcome, line: "That round doesn’t count. Go again!" });
     }
     const before = earnedTrophies(getRoom());
-    addResult(slug, outcome.winner);
+    addResult(slug, outcome);
     const room = getRoom();
     const names = seated(room).map((p) => p.name);
     const { winner, close } = outcome;
@@ -76,7 +76,7 @@ export function PlayScreen({ slug }: { slug: string }) {
   };
 
   if (round === 0) {
-    return <Setup info={info} options={options} setOptions={setOptions} first={first} setFirst={setFirst} onStart={() => begin(first)} />;
+    return <Setup info={info} options={options} setOptions={setOptions} first={first} setFirst={setFirst} onStart={() => begin(info.luckyStart ? (Math.random() < 0.5 ? 0 : 1) : first)} />;
   }
 
   const rematch = () => {
@@ -136,7 +136,7 @@ function Setup({ info, options, setOptions, first, setFirst, onStart }: {
               ))}
             </Choice>
           ))}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          {info.luckyStart ? <p className="font-bold">{info.luckyStart}</p> : <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Choice label={info.starter ?? "Who goes first?"}>
               {players.map((p, seat) => (
                 <Pill key={p.id} name="first" checked={first === seat} onPick={() => { setFirst(seat as Seat); setLanded(null); }}>
@@ -145,7 +145,7 @@ function Setup({ info, options, setOptions, first, setFirst, onStart }: {
               ))}
             </Choice>
             <CoinToss onLand={(seat) => { setFirst(seat); setLanded(players[seat].name); }} />
-          </div>
+          </div>}
           <p aria-live="polite" className="-mt-3 min-h-6 font-bold">{landed && `The coin says ${landed}!`}</p>
           <div className="mt-auto flex flex-wrap items-center gap-4">
             <button className="key px-8 text-xl" onClick={onStart}>Let’s play!</button>
