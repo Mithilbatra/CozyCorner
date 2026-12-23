@@ -56,7 +56,7 @@ export function Scoreboard() {
   );
 }
 
-const PAGE = 6;
+const PAGE = 10;
 
 /** Past games, printed like a café receipt. */
 export function History() {

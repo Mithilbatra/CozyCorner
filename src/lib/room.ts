@@ -147,14 +147,21 @@ export const seatMember = (seat: Seat, id: string) =>
     return { seats };
   });
 
+// Not crypto.randomUUID: browsers leave it out on plain http, which is how a tablet on the home wifi connects.
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+const NEW_NAME = "New player";
+
 export function addMember(seat: Seat) {
-  const id = crypto.randomUUID();
-  setRoom((r) => ({
-    members: [
-      ...r.members,
-      { id, name: "New player", avatar: AVATARS.find((a) => !r.members.some((m) => m.avatar === a)) ?? "bear" },
-    ],
-  }));
+  const id = newId();
+  setRoom((r) => {
+    // Whoever is being replaced leaves for good if they were never named and never played.
+    const members = r.members.filter(
+      (m) => m.id !== r.seats[seat] || m.name !== NEW_NAME || r.results.some((x) => x.players.includes(m.id)),
+    );
+    const avatar = AVATARS.find((a) => !members.some((m) => m.avatar === a)) ?? "bear";
+    return { members: [...members, { id, name: NEW_NAME, avatar }] };
+  });
   seatMember(seat, id);
 }
 
@@ -163,7 +170,7 @@ export const addResult = (game: string, winner: Seat | null) =>
     results: [
       ...r.results,
       {
-        id: crypto.randomUUID(),
+        id: newId(),
         game,
         at: Date.now(),
         players: r.seats,

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChessPiece } from "@/games/chess/ChessPiece";
+import { Avatar } from "./Avatar";
 import { Token } from "./Token";
 
 /** Box covers, one per game slug. Parts marked `lift` perk up when the box is hovered. */
@@ -34,6 +35,104 @@ const COVERS: Record<string, ReactNode> = {
           </g>
         );
       })}
+    </>
+  ),
+  "tic-tac-toe": (
+    <>
+      <rect x="54" y="10" width="140" height="140" rx="8" fill="#e3c9b2" transform="rotate(4 124 80)" />
+      <rect x="50" y="8" width="140" height="140" rx="8" fill="#fffaf0" transform="rotate(-3 120 78)" />
+      <g transform="rotate(-3 120 78)" fill="none" strokeLinecap="round">
+        <path d="M97 24c-2 40 1 70 0 108M143 24c2 40-2 72 1 108M64 55c40 2 76-2 112 1M64 101c42-2 74 2 112-1" stroke="#46332c" strokeWidth="5" />
+        <path d="M70 29l18 18M88 29L70 47M111 68l18 18M129 68l-18 18M153 110l18 18M171 110l-18 18" stroke="#b9574f" strokeWidth="7" />
+        <circle cx="161" cy="38" r="10" stroke="#3f7099" strokeWidth="7" /> <circle cx="79" cy="118" r="10" stroke="#3f7099" strokeWidth="7" />
+      </g>
+      <g className="lift"><path d="M206 38l14 9-40 66-15 8 1-17z" fill="#f4cf74" /><path d="M166 104l-1 17 15-8c-3-6-8-8-14-9z" fill="#f3dcc0" /><path d="M166 114l-1 7 6-3z" fill="#46332c" /><path d="M206 38l14 9 5-9c2-4-10-12-14-8z" fill="#e58b7f" /></g>
+    </>
+  ),
+  checkers: (
+    <>
+      <path d="M0 118h240v42H0z" fill="#fff6e2" />
+      <path d="M0 118h40v21H0zM80 118h40v21H80zM160 118h40v21h-40zM40 139h40v21H40zM120 139h40v21h-40zM200 139h40v21h-40z" fill="#8d7ab8" />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <path d={`M36 ${100 - i * 20}v14a38 13 0 0 0 76 0v-14z`} fill="#3f7099" /> <ellipse cx="74" cy={100 - i * 20} rx="38" ry="13" fill="#7fafd6" />
+          <ellipse cx="74" cy={100 - i * 20} rx="25" ry="8" fill="none" stroke="#3f7099" strokeWidth="2.5" opacity=".5" />
+        </g>
+      ))}
+      <path d="M126 108v14a38 13 0 0 0 76 0v-14z" fill="#b9574f" /> <ellipse cx="164" cy="108" rx="38" ry="13" fill="#e58b7f" />
+      <g className="lift">
+        <path d="M126 84v14a38 13 0 0 0 76 0V84z" fill="#b9574f" /> <ellipse cx="164" cy="84" rx="38" ry="13" fill="#e58b7f" />
+        <path d="M142 80l-7-36 18 14 11-22 11 22 18-14-7 36c-6 6-38 6-44 0z" fill="#ffd76a" stroke="#a87a2a" strokeWidth="4" strokeLinejoin="round" />
+      </g>
+    </>
+  ),
+  reversi: (
+    <>
+      <path d="M18 0h204v160H18z" fill="#86a877" />
+      <path d="M18 53h204M18 107h204M69 0v160M120 0v160M171 0v160" stroke="#577a4b" strokeWidth="4" />
+      <Token seat={1} x={23} y={6} width={41} height={41} /> <Token seat={0} x={74} y={6} width={41} height={41} />
+      <Token seat={0} x={74} y={60} width={41} height={41} /> <Token seat={1} x={125} y={113} width={41} height={41} />
+      <Token seat={0} x={176} y={113} width={41} height={41} /> <Token seat={1} x={23} y={113} width={41} height={41} />
+      <g className="lift"><ellipse cx="146" cy="82" rx="12" ry="25" fill="#3f7099" /> <ellipse cx="141" cy="80" rx="11" ry="25" fill="#e58b7f" /></g>
+      <path d="M168 56q12 22 2 44M176 100l-7 2-2-8" fill="none" stroke="#fffaf0" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  "dots-and-boxes": (
+    <>
+      <path d="M20 0h200v160H20z" fill="#fffaf0" />
+      <path d="M48 24h48v56H48z" fill="#e58b7f" opacity=".6" /> <path d="M96 80h48v56H96z" fill="#7fafd6" opacity=".6" />
+      <Avatar id="bear" x={54} y={34} width={36} height={36} /> <Avatar id="frog" x={102} y={90} width={36} height={36} />
+      <g strokeWidth="8" strokeLinecap="round"><path d="M48 24h48v56H48zM48 80v56" fill="none" stroke="#b9574f" /><path d="M96 80h48v56H96zM144 24h48v56" fill="none" stroke="#3f7099" /></g>
+      <path className="lift" d="M144 80h48" stroke="#c4933a" strokeWidth="8" strokeLinecap="round" />
+      {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={48 + (i % 4) * 48} cy={24 + Math.floor(i / 4) * 56} r="8" fill="#46332c" />)}
+    </>
+  ),
+  battleship: (
+    <>
+      <circle cx="194" cy="34" r="17" fill="#fbd45f" />
+      <path d="M22 44a13 13 0 0 1 24-6 11 11 0 0 1 18 7 8 8 0 0 1 0 15H26a8 8 0 0 1-4-16z" fill="#fffaf0" />
+      <g className="lift">
+        <path d="M96 52h52v28H96z" fill="#fffaf0" /> <path d="M136 52h12v28h-12z" fill="#e8dac1" /> <path d="M110 26h20v26h-20z" fill="#e58b7f" /> <path d="M110 32h20v7h-20z" fill="#fffaf0" />
+        <circle cx="108" cy="66" r="5" fill="#6695b8" /> <circle cx="124" cy="66" r="5" fill="#6695b8" />
+        <path d="M160 66h38v8h-38z" fill="#6b57a3" /> <path d="M148 62h18v18h-18z" fill="#8d7ab8" />
+        <path d="M34 78h176c-4 26-16 42-34 42H72C50 120 38 104 34 78z" fill="#a994d6" /> <path d="M34 78h176l-3 12H36z" fill="#d1c5ea" />
+        <circle cx="86" cy="102" r="5" fill="#fffaf0" /> <circle cx="112" cy="102" r="5" fill="#fffaf0" /> <circle cx="138" cy="102" r="5" fill="#fffaf0" />
+      </g>
+      <path d="M0 116q15-12 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0v44H0z" fill="#6695b8" />
+      <path d="M0 134q15-12 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0v26H0z" fill="#4f82ab" />
+    </>
+  ),
+  nim: (
+    <>
+      <path d="M0 132h240v28H0z" fill="#c4933a" opacity=".45" />
+      {[52, 84, 116, 188].map((x, i) => (
+        <g key={x} transform={`rotate(${[-4, 3, -2, 5][i]} ${x} 90)`}>
+          <rect x={x - 6} y="40" width="13" height="106" rx="3" fill="#e3bd93" /> <rect x={x + 2} y="40" width="5" height="106" rx="2" fill="#bd8f64" />
+          <ellipse cx={x} cy="36" rx="11" ry="16" fill="#cf5f58" /> <ellipse cx={x - 3} cy="31" rx="3" ry="5" fill="#fff" opacity=".45" />
+        </g>
+      ))}
+      <g className="lift">
+        <rect x="146" y="30" width="13" height="106" rx="3" fill="#e3bd93" /> <rect x="154" y="30" width="5" height="106" rx="2" fill="#bd8f64" />
+        <path d="M152 0c10 12 16 20 14 32a14 14 0 0 1-28 0c-1-8 4-12 6-18 3 3 4 5 4 8 4-6 5-14 4-22z" fill="#ee9040" /> <path d="M153 18c5 6 7 11 6 17a7 7 0 0 1-14 0c0-6 6-9 8-17z" fill="#ffd76a" />
+      </g>
+    </>
+  ),
+  "memory-match": (
+    <>
+      <g transform="rotate(-13 60 90)"><rect x="24" y="34" width="72" height="96" rx="12" fill="#8d7ab8" stroke="#fffaf0" strokeWidth="6" /><rect x="44" y="64" width="32" height="32" rx="9" fill="#fffaf0" /><circle cx="53" cy="73" r="3.5" fill="#8d7ab8" /><circle cx="67" cy="87" r="3.5" fill="#8d7ab8" /><circle cx="60" cy="80" r="3.5" fill="#8d7ab8" /></g>
+      <g transform="rotate(12 184 90)"><rect x="148" y="34" width="72" height="96" rx="12" fill="#b8d5e9" stroke="#fffaf0" strokeWidth="6" /><Avatar id="penguin" x={156} y={54} width={56} height={56} /></g>
+      <g className="lift"><rect x="82" y="22" width="76" height="102" rx="12" fill="#b8d5e9" stroke="#fffaf0" strokeWidth="6" /><Avatar id="penguin" x={90} y={44} width={60} height={60} /></g>
+    </>
+  ),
+  mastermind: (
+    <>
+      <rect x="26" y="14" width="188" height="50" rx="16" fill="#b4505a" />
+      {[0, 1, 2, 3].map((i) => <text key={i} x={56 + i * 43} y="51" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="34" fill="#fffaf0">?</text>)}
+      <rect x="26" y="74" width="188" height="72" rx="16" fill="#fffaf0" />
+      {[["#e58b7f", "#b9574f"], ["#f4cf74", "#b98427"], ["#7fafd6", "#3f7099"], ["#9dc087", "#5d7f4f"]].map(([fill, edge], i) => (
+        <g key={fill} className={i === 2 ? "lift" : undefined}><circle cx={52 + i * 34} cy="113" r="14" fill={edge} /><circle cx={52 + i * 34} cy="109" r="14" fill={fill} /><path d={`M${44 + i * 34} 106a9 9 0 0 1 9-7`} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".7" /></g>
+      ))}
+      <g fill="none" stroke="#b4505a" strokeWidth="4"><circle cx="186" cy="102" r="5" fill="#b4505a" /><circle cx="201" cy="102" r="5" fill="#b4505a" /><circle cx="186" cy="118" r="5" /><circle cx="201" cy="118" r="2" stroke="#d8c5b0" /></g>
     </>
   ),
 };

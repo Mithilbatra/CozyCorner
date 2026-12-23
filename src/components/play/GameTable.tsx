@@ -34,7 +34,7 @@ const toolButton =
 
 /** The dedicated screen every game shares: header, both players, the table, and rules. */
 export function GameTable({ state, prompt, underway, undo, notes, tools, aside, children }: Props) {
-  const { info, restart, rematch } = useTable();
+  const { info, restart, rematch, series } = useTable();
   const room = useRoom();
   const router = useRouter();
   const players = seated(room);
@@ -75,6 +75,11 @@ export function GameTable({ state, prompt, underway, undo, notes, tools, aside, 
           <p className="text-sm text-soft">
             {wins[seat]} {wins[seat] === 1 ? "win" : "wins"} at {info.name}
           </p>
+          {series && (
+            <p className="font-bold" aria-label={`${series[seat]} of 2 rounds`}>
+              {[0, 1].map((i) => <span key={i} className={`mx-0.5 inline-block size-3.5 rounded-full border-2 ${seat ? "border-p2-deep" : "border-p1-deep"} ${i < series[seat] ? (seat ? "bg-p2" : "bg-p1") : ""}`} />)}
+            </p>
+          )}
           {notes?.[seat] && <div className="mt-1">{notes[seat]}</div>}
         </div>
       </section>
@@ -82,7 +87,7 @@ export function GameTable({ state, prompt, underway, undo, notes, tools, aside, 
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[1320px] flex-col px-3 pb-8 sm:px-6">
+    <div className="mx-auto flex min-h-dvh max-w-[1320px] flex-col px-3 pb-8 [--room:max(300px,calc(100dvh-15.5rem))] sm:px-6 sm:max-lg:[--room:max(300px,calc(100dvh-25rem))]">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
         <button className={toolButton} onClick={() => (underway ? setLeaving("exit") : leave("exit"))}>
           <DoorOpen size={20} /> Exit
@@ -107,7 +112,7 @@ export function GameTable({ state, prompt, underway, undo, notes, tools, aside, 
         </div>
       </header>
 
-      <div className="grid flex-1 grid-cols-2 content-start items-start gap-x-4 gap-y-4 lg:grid-cols-[200px_minmax(0,1fr)_200px] lg:gap-x-8">
+      <div className="grid flex-1 grid-cols-2 content-start items-start gap-x-4 gap-y-4 lg:grid-cols-[150px_minmax(0,1fr)_150px] xl:grid-cols-[200px_minmax(0,1fr)_200px] xl:gap-x-8">
         <div className="flex flex-col items-center gap-5 lg:order-1 lg:pt-12">
           {player(0)}
           {tools && <div className="hidden lg:block">{tools}</div>}
@@ -121,7 +126,7 @@ export function GameTable({ state, prompt, underway, undo, notes, tools, aside, 
             {over ? (
               <>
                 <span>{over.winner === null ? "It’s a draw!" : `${players[over.winner].name} wins!`} {over.reason}.</span>
-                <button className="key" onClick={rematch}>Rematch</button>
+                <button className="key" onClick={rematch}>{series && Math.max(...series) < 2 ? "Next round" : "Rematch"}</button>
               </>
             ) : (
               <span>
