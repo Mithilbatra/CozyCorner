@@ -1,7 +1,7 @@
 # Graph Report - CozyCorner  (2026-12-23)
 
 ## Corpus Check
-- 50 files · ~15,056 words
+- 50 files · ~15,057 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aa0017e2`
+- Built from commit: `d8a1365c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,25 +33,25 @@
 1. `react` - 21 edges
 2. `useRoom()` - 17 edges
 3. `compilerOptions` - 16 edges
-4. `next` - 15 edges
-5. `Seat` - 15 edges
+4. `Seat` - 15 edges
+5. `next` - 15 edges
 6. `GameTable()` - 14 edges
 7. `PlayersDialog()` - 14 edges
 8. `ChessGame()` - 14 edges
 9. `Avatar()` - 13 edges
-10. `Pip()` - 13 edges
+10. `play()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `setRoom()` --indirect_call--> `room()`  [INFERRED]
   src/lib/room.ts → src/lib/scores.test.ts
 - `drop()` --calls--> `play()`  [EXTRACTED]
   src/games/connect-4/ConnectFourGame.tsx → src/lib/sound.ts
-- `RoomLayout()` --calls--> `Header()`  [EXTRACTED]
-  src/app/(room)/layout.tsx → src/components/room/Header.tsx
-- `Home()` --calls--> `Scoreboard()`  [EXTRACTED]
-  src/app/(room)/page.tsx → src/components/room/Scoreboard.tsx
-- `NotFound()` --calls--> `Pip()`  [EXTRACTED]
-  src/app/not-found.tsx → src/components/art/Pip.tsx
+- `HeroScene()` --calls--> `usePlayers()`  [EXTRACTED]
+  src/components/art/HeroScene.tsx → src/lib/room.ts
+- `Hero()` --calls--> `HeroScene()`  [EXTRACTED]
+  src/components/room/Hero.tsx → src/components/art/HeroScene.tsx
+- `Props` --references--> `TurnState`  [EXTRACTED]
+  src/components/play/GameTable.tsx → src/games/types.ts
 
 ## Import Cycles
 - None detected.
