@@ -1,3 +1,4 @@
+import { TOPICS } from "./hangman/words";
 import type { Options } from "./types";
 
 export const CATEGORIES = ["Strategy", "Family Games", "Quick Games", "Classic Games", "Brain Teasers"] as const;
@@ -302,6 +303,98 @@ export const GAMES: GameInfo[] = [
     ],
     options: [
       { key: "best", label: "How long?", initial: 3, choices: [3, 5, 10].map((n) => ({ value: n, label: `Best of ${n}` })) },
+    ],
+  },
+  {
+    slug: "pentago",
+    name: "Pentago",
+    blurb: "You had a plan. Then the board turned around.",
+    goal: "Line up five marbles, with a twist.",
+    minutes: "10–15 min",
+    hue: "butter",
+    categories: ["Strategy", "Brain Teasers"],
+    rules: [
+      "Every turn has two halves. First put a marble in any empty hole.",
+      "Then turn any one of the four blocks a quarter turn, either way. It doesn’t have to be the block you played in.",
+      "Five in a row wins: across, up and down, or on a diagonal.",
+      "If your marble makes five before you turn anything, you win on the spot.",
+      "If your turn lines up five for the other player, they win. If it lines up five for both of you, it’s a draw. So is a full board.",
+    ],
+  },
+  {
+    slug: "ludo",
+    name: "Ludo",
+    blurb: "Four little friends, one long walk, zero mercy.",
+    goal: "Walk all four tokens around the board and home.",
+    minutes: "20–30 min",
+    hue: "sage",
+    categories: ["Family Games", "Classic Games"],
+    rules: [
+      "Player 1 sets off from the bottom left, Player 2 from the top right. Everyone walks clockwise.",
+      "Roll a six to bring a token out of your yard. Otherwise pick any token and move it by the number you rolled.",
+      "Land on a rival token and it goes all the way back to its yard. Tokens on a coloured start or a star are safe.",
+      "A six, a capture or a token reaching home earns another roll. Three sixes in a row is too much luck, and ends your turn.",
+      "After a full lap, tokens turn up their own coloured path. You need the exact number to step into the middle.",
+      "If nothing can move, your turn passes by itself. First to bring all four home wins.",
+    ],
+  },
+  {
+    slug: "shut-the-box",
+    name: "Shut the Box",
+    blurb: "Nine little doors. The dice have opinions.",
+    goal: "Leave the fewest points standing.",
+    minutes: "5–10 min",
+    hue: "lavender",
+    categories: ["Quick Games", "Family Games", "Classic Games"],
+    rules: [
+      "Roll the dice, then shut any open tiles that add up to exactly your total. A 9 could be 9, or 4 + 5, or 2 + 3 + 4.",
+      "Keep rolling and shutting until no open tiles can make your total.",
+      "Once 7, 8 and 9 are shut you may roll just one die.",
+      "The tiles still standing are added up, and that’s your score for the round. Shut all nine and you score zero.",
+      "You each get one turn a round. The lowest total at the end wins.",
+    ],
+    options: [
+      { key: "rounds", label: "How many rounds?", initial: 3, choices: [{ value: 1, label: "One" }, { value: 3, label: "Three" }, { value: 5, label: "Five" }] },
+    ],
+  },
+  {
+    slug: "hangman",
+    name: "Hangman",
+    blurb: "Save Pip. He didn’t read the balloon instructions.",
+    goal: "Guess the word before the balloons run out.",
+    minutes: "3–5 min",
+    hue: "blue",
+    categories: ["Quick Games", "Classic Games", "Family Games", "Brain Teasers"],
+    rules: [
+      "Guess one letter at a time. Every wrong guess pops one of Pip’s balloons.",
+      "With a word from the box, you both guess the same word. A right letter shows up everywhere it appears and you go again. A miss passes the turn.",
+      "When the word is complete, whoever found more letters wins. If the balloons run out first, nobody does.",
+      "With “We write our own”, whoever goes first makes up a word in secret and the other player does all the guessing. The guesser wins by finishing the word, the word maker by popping every balloon. A rematch swaps the roles.",
+      "You can use the letters on the screen or a keyboard.",
+    ],
+    options: [
+      { key: "source", label: "Where does the word come from?", initial: "any", choices: [{ value: "any", label: "Surprise us" }, ...Object.keys(TOPICS).map((topic) => ({ value: topic, label: topic })), { value: "own", label: "We write our own" }] },
+      { key: "misses", label: "How many balloons?", initial: 8, choices: [6, 8, 10].map((n) => ({ value: n, label: `${n}` })) },
+    ],
+  },
+  {
+    slug: "crazy-eights",
+    name: "Crazy Eights",
+    blurb: "All the cards behave, except four of them.",
+    goal: "Be first to get rid of every card.",
+    minutes: "10 min",
+    hue: "pink",
+    categories: ["Family Games", "Classic Games"],
+    rules: [
+      "Play a card that matches the top of the pile, by suit or by rank.",
+      "Eights go on anything. Play one and you choose the suit that comes next.",
+      "Can’t play, or don’t want to? Draw one card. You may play straight away if something fits, or pass.",
+      "If the stock runs out, the pile is shuffled and turned over to make a new one.",
+      "Pass the screen after each turn so nobody sees your hand.",
+      "First to run out of cards wins. If neither of you can play or draw, whoever holds fewer cards wins.",
+    ],
+    options: [
+      { key: "cards", label: "Cards to start with", initial: 7, choices: [5, 7, 9].map((n) => ({ value: n, label: `${n}` })) },
     ],
   },
 ];

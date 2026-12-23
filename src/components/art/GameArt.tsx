@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChessPiece } from "@/games/chess/ChessPiece";
+import { PlayingCard } from "@/games/crazy-eights/PlayingCard";
 import { HandSign } from "@/games/rock-paper-scissors/HandSign";
 import { Avatar } from "./Avatar";
 import { Token } from "./Token";
@@ -179,7 +180,65 @@ const COVERS: Record<string, ReactNode> = {
       <g className="lift"><HandSign hand="paper" seat={1} x={66} y={14} width={110} height={121} /></g>
     </>
   ),
+  pentago: (
+    <>
+      <circle cx="120" cy="80" r="74" fill="#fffaf0" opacity=".45" />
+      <Block x={42} y={4} marbles="0 1 010 " /> <Block x={42} y={84} marbles=" 10 0  1" /> <Block x={122} y={84} marbles="0 1 0   1" />
+      <g className="lift"><g transform="rotate(16 159 41)"><Block x={122} y={4} marbles="1 0 1 0  " /></g></g>
+      <path d="M208 26c14 10 18 26 12 42M225 58l-6 11-9-8" fill="none" stroke="#b9574f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  ludo: (
+    <>
+      <g transform="rotate(-5 120 80)">
+        <rect x="36" y="-4" width="168" height="168" rx="14" fill="#fffaf0" />
+        <rect x="42" y="2" width="62" height="62" rx="10" fill="#b9cfa9" /> <rect x="136" y="2" width="62" height="62" rx="10" fill="#7fafd6" /> <rect x="42" y="96" width="62" height="62" rx="10" fill="#e58b7f" /> <rect x="136" y="96" width="62" height="62" rx="10" fill="#f7da8c" />
+        <path d="M104 2v156M120 2v156M136 2v156M42 64h156M42 80h156M42 96h156M104 18h32M104 34h32M104 50h32M104 110h32M104 126h32M104 142h32M58 64v32M74 64v32M90 64v32M152 64v32M168 64v32M184 64v32" stroke="#46332c" strokeWidth="1.5" opacity=".3" />
+        <path d="M104 64h32l-16 16z" fill="#7fafd6" /> <path d="M104 96h32l-16-16z" fill="#e58b7f" /> <path d="M104 64v32l16-16z" fill="#b9cfa9" /> <path d="M136 64v32l-16-16z" fill="#f7da8c" />
+        <Token seat={1} x={149} y={14} width={36} height={36} /> <Token seat={0} x={48} y={104} width={27} height={27} /> <Token seat={0} x={72} y={126} width={27} height={27} />
+      </g>
+      <g className="lift"><Token seat={0} x={84} y={58} width={42} height={42} /></g>
+    </>
+  ),
+  "shut-the-box": (
+    <>
+      <path d="M0 128h240v32H0z" fill="#6b57a3" opacity=".3" />
+      <rect x="18" y="66" width="204" height="74" rx="12" fill="#a07046" /> <rect x="27" y="76" width="186" height="54" rx="7" fill="#b9cfa9" />
+      <g fontFamily="var(--font-display)" fontWeight="700" fontSize="28" fill="#46332c" textAnchor="middle">
+        {[["1", "#e58b7f"], ["2", "#f7da8c"], ["", ""], ["4", "#a9cbe6"], ["5", "#fffaf0"]].map(([n, fill], i) => n ? <g key={i}><rect x={29 + i * 37} y="22" width="33" height="52" rx="7" fill={fill} /><text x={45.5 + i * 37} y="58">{n}</text></g> : <rect key={i} x={29 + i * 37} y="62" width="33" height="14" rx="4" fill="#d0a374" />)}
+      </g>
+      <g transform="translate(46 80) scale(.72) rotate(-8 30 30)"><Cube x={0} y={0} pips={[0, 8, 4]} /></g>
+      <g className="lift"><g transform="translate(136 74) scale(.72) rotate(12 30 30)"><Cube x={0} y={0} pips={[0, 2, 3, 5, 6, 8]} /></g></g>
+    </>
+  ),
+  hangman: (
+    <>
+      <path d="M16 40q10-14 24-6 12-12 24 2 14 2 10 14H18q-10-2-2-10z" fill="#fffaf0" opacity=".7" /> <path d="M176 26q8-12 20-5 10-8 18 3 12 2 8 12h-44q-8-3-2-10z" fill="#fffaf0" opacity=".7" />
+      <g className="lift">
+        {[[88, 44, "#f4cf74", "#b98427"], [152, 44, "#9dc087", "#5d7f4f"], [120, 28, "#e58b7f", "#b9574f"]].map(([x, y, fill, edge]) => (
+          <g key={x}><path d={`M${x} ${Number(y) + 24}L120 88`} stroke="#46332c" strokeWidth="1.6" opacity=".6" /><path d={`M${Number(x) - 5} ${Number(y) + 29}h10l-5-7z`} fill={edge as string} /><ellipse cx={x} cy={y} rx="20" ry="25" fill={fill as string} stroke={edge as string} strokeWidth="2" /><path d={`M${Number(x) - 11} ${Number(y) - 5}q1-10 8-12`} fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" opacity=".7" /></g>
+        ))}
+        <g stroke="#46332c" strokeWidth="4" strokeLinecap="round" fill="none"><path d="M104 98L120 86l16 12M111 124v9M129 124v9" /></g>
+        <rect x="100" y="92" width="40" height="35" rx="11" fill="#fff8ea" stroke="#dfb98f" strokeWidth="2.5" /> <circle cx="112" cy="107" r="3" fill="#43302b" /> <circle cx="128" cy="107" r="3" fill="#43302b" /> <path d="M116 114q4 4 8 0" fill="none" stroke="#43302b" strokeWidth="2.2" strokeLinecap="round" />
+      </g>
+      <g fontFamily="var(--font-display)" fontWeight="700" fontSize="24" fill="#46332c" textAnchor="middle"><text x="42" y="150">P</text><text x="198" y="150">P</text></g>
+      <path d="M28 155h28M68 155h28M108 155h28M146 155h28M184 155h28" stroke="#46332c" strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  "crazy-eights": (
+    <>
+      <path d="M0 132h240v28H0z" fill="#c47770" opacity=".4" />
+      <g transform="rotate(-24 80 150)"><PlayingCard card={12} x={40} y={36} width={80} height={112} /></g>
+      <g transform="rotate(22 160 150)"><PlayingCard card={23} x={120} y={36} width={80} height={112} /></g>
+      <g className="lift"><PlayingCard card={7} x={76} y={18} width={88} height={123} /></g>
+    </>
+  ),
 };
+
+/** A Pentago block. One character per hole: 0, 1 or a space. */
+function Block({ x, y, marbles }: { x: number; y: number; marbles: string }) {
+  return <g><rect x={x} y={y + 3} width="74" height="74" rx="11" fill="#6b57a3" /><rect x={x} y={y} width="74" height="74" rx="11" fill="#a896d1" />{Array.from({ length: 9 }, (_, i) => <g key={i}><circle cx={x + 15 + (i % 3) * 22} cy={y + 15 + Math.floor(i / 3) * 22} r="9" fill="#6f5d9b" />{(marbles[i] ?? " ") !== " " && <Token seat={marbles[i] === "1" ? 1 : 0} x={x + 6.5 + (i % 3) * 22} y={y + 6.5 + Math.floor(i / 3) * 22} width={17} height={17} />}</g>)}</g>;
+}
 
 function Pebble({ x, y, c }: { x: number; y: number; c: number }) {
   const [fill, edge] = [["#e58b7f", "#b9574f"], ["#7fafd6", "#3f7099"], ["#f4cf74", "#b98427"], ["#9dc087", "#5d7f4f"], ["#b7a5e0", "#6b57a3"]][c];
