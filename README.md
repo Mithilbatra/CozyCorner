@@ -126,6 +126,6 @@ flowchart LR
 - Trivia Duel has 175 questions. It avoids repeats between games until you reload the page.
 - It has been tested in Chromium, but not yet in Safari or Firefox.
 
-## Credits
+## Licence
 
-Built by [Mithil Batra](https://github.com/Mithilbatra). Word Duel accepts guesses from the [SCOWL](http://wordlist.aspell.net/) word lists by Kevin Atkinson; the copyright notice at the top of `src/games/word-duel/dictionary.ts` has to stay with them.
+[MIT](LICENSE). Built by [Mithil Batra](https://github.com/Mithilbatra). Word Duel accepts guesses from the [SCOWL](http://wordlist.aspell.net/) word lists by Kevin Atkinson, which have their own licence; the copyright notice at the top of `src/games/word-duel/dictionary.ts` has to stay with them.
